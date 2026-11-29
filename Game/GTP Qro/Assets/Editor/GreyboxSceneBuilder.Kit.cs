@@ -406,7 +406,9 @@ namespace GTP.EditorTools
             {
                 m.SetFloat("_Surface", 1f);
                 m.SetFloat("_Blend", 0f);
-                m.SetFloat("_SrcBlend", (float)BlendMode.SrcAlpha);
+                // Igual que lo deja la validación de URP ("Preserve Specular"): el shader premultiplica el alfa.
+                m.SetFloat("_BlendModePreserveSpecular", 1f);
+                m.SetFloat("_SrcBlend", (float)BlendMode.One);
                 m.SetFloat("_DstBlend", (float)BlendMode.OneMinusSrcAlpha);
                 m.SetFloat("_SrcBlendAlpha", (float)BlendMode.One);
                 m.SetFloat("_DstBlendAlpha", (float)BlendMode.OneMinusSrcAlpha);
