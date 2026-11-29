@@ -127,9 +127,12 @@ namespace GTP
                 "Tramos de sigilo perfecto: " + s.PerfectStealthSections + "\n" +
                 "Veces detectado: " + s.Detections + "\n" +
                 "Bono batería (" + Mathf.RoundToInt(s.Battery) + "%): +" + batteryBonus + "\n" +
-                "Bono intentos (" + s.Lives + "): +" + livesBonus + "\n\n" +
+                "Bono intentos (" + s.Lives + "): +" + livesBonus + "\n" +
+                "Tiempo de partida: " + GameSession.FormatTime(s.PlayTimeSeconds) + "\n\n" +
                 "PUNTAJE FINAL: " + s.Score + (record ? "   ¡NUEVO RÉCORD!" : "   (Récord: " + best + ")");
 
+            Debug.Log("[GTP] Partida terminada · " + (route == Route.Bien ? "Ruta del Bien" : "Ruta del Mal") +
+                      " · tiempo " + GameSession.FormatTime(s.PlayTimeSeconds) + " · puntaje " + s.Score);
             GameUI.Instance.Summary.Show(summary);
         }
     }

@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>GTP QroCITY stories — Portada para itch.io (630 × 500)</title>
+<link rel="stylesheet" href="estilos.css">
+<style>
+  /* itch.io recomienda una imagen de portada de 630 × 500 px (se muestra en la página y en las listas). */
+  .lienzo { width: 630px; height: 500px; position: relative; overflow: hidden; background: var(--noche); }
+  .foto { background-image: url("../../../Memoria/GDD_GTP/Adjuntos/Capturas/09_rutamal_redada.jpg"); background-size: 150% auto; background-position: 40% 42%;
+    filter: saturate(1.2) brightness(0.95); }
+  .velo { position: absolute; inset: 0;
+    background: radial-gradient(260px 180px at 8% 6%, rgba(255,59,59,0.45), transparent 70%),
+                radial-gradient(260px 180px at 96% 8%, rgba(59,107,255,0.5), transparent 70%),
+                linear-gradient(90deg, rgba(7,8,26,0.92) 0%, rgba(7,8,26,0.75) 45%, rgba(7,8,26,0.1) 80%); }
+  .contenido { position: absolute; left: 44px; top: 0; bottom: 0; display: flex; flex-direction: column; justify-content: center; }
+  .logo .gtp { font-size: 118px; display: block; }
+  .logo .qro { font-size: 62px; display: block; margin-top: 2px; }
+  .logo .stories { font-size: 44px; display: block; margin: -4px 0 0 120px; }
+  .lema { margin-top: 26px; font-family: var(--titulo); font-size: 22px; letter-spacing: 0.05em; color: #fff; }
+  .lema span { color: var(--ambar); }
+  .bateria { position: absolute; top: 26px; right: 30px; font-size: 22px; }
+</style>
+</head>
+<body>
+<div class="lienzo">
+  <div class="foto"></div>
+  <div class="velo"></div>
+  <div class="bateria"><span class="cuerpo-bat"></span>12%</div>
+  <div class="contenido">
+    <div class="logo"><span class="gtp">GTP</span><span class="qro">Qro<b>CITY</b></span><span class="stories">stories</span></div>
+    <div class="lema">Una noche. <span>Una decisión.</span> Dos finales.</div>
+  </div>
+</div>
+</body>
+</html>

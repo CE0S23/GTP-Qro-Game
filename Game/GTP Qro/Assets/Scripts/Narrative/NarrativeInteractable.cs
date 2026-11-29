@@ -15,6 +15,8 @@ namespace GTP
         [SerializeField] private DialogueLine[] repeatLines = new DialogueLine[0];
         [SerializeField] private bool available = true;
         [SerializeField] private UnityEvent onFirstFinished = new UnityEvent();
+        [Tooltip("Clave del sonido al interactuar (ver SoundKeys / Resources/Sonidos).")]
+        [SerializeField] private string sound = SoundKeys.Interact;
 
         private bool done;
 
@@ -30,11 +32,14 @@ namespace GTP
             available = startsAvailable;
         }
 
+        public void SetSound(string key) => sound = key;
+
         /// <summary>Evento: habilita la interacción (p. ej., el amigo tras hablar con la novia).</summary>
         public void SetAvailable(bool value) => available = value;
 
         public void Interact(PlayerInteractor interactor)
         {
+            GameAudio.PlayAt(sound, transform.position, 0.8f);
             if (done)
             {
                 GameUI.Instance.Dialogue.Play(repeatLines, null);

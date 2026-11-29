@@ -24,7 +24,11 @@ namespace GTP
             {
                 if (!success)
                 {
-                    GameUI.Instance.Hud.ShowThought("Se resbaló la ganzúa... otra vez.", 2f);
+                    // Error E-17: al abandonar con Esc también decía que la ganzúa se había resbalado.
+                    string thought = GameUI.Instance.Minigame.LastWasAbandoned
+                        ? "Mejor lo intento en un momento."
+                        : "Se resbaló la ganzúa... otra vez.";
+                    GameUI.Instance.Hud.ShowThought(thought, 2f);
                     return;
                 }
 

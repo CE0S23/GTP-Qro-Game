@@ -24,9 +24,31 @@ namespace GTP
         [Min(1f)] public float runDetectionMultiplier = 1.25f;
 
         [Header("Sigilo")]
-        [Tooltip("Segundos de exposición continua para ser detectado (GDD: 2 s).")]
-        [Min(0.1f)] public float detectionTime = 2f;
+        [Tooltip("Segundos de exposición continua para que te detecte el foco del helicóptero (antes 2 s para todo).")]
+        [Min(0.1f)] public float detectionTime = 1.2f;
         [Min(0f)] public float invulnerabilityAfterRespawn = 2f;
+
+        [Header("Policías: percepción y captura")]
+        [Tooltip("Segundos para que un policía te detecte en el borde de su cono de visión (lejos).")]
+        [Min(0.1f)] public float policeFarDetectionTime = 1.1f;
+        [Tooltip("Segundos para detectarte de cerca (dentro del radio de cercanía o al inicio del cono).")]
+        [Min(0.05f)] public float policeNearDetectionTime = 0.35f;
+        [Tooltip("Radio (m) en el que un policía te percibe aunque estés fuera de su cono (caminando). " +
+                 "Se multiplica por el factor de agacharse (0.6) o de correr (1.25).")]
+        [Min(0.5f)] public float policeProximityRadius = 2.6f;
+        [Tooltip("Pegado al policía (m): te detecta casi al instante aunque vayas agachado.")]
+        [Min(0.3f)] public float policeTouchRadius = 1.4f;
+        [Tooltip("Segundos de detección cuando estás pegado al policía.")]
+        [Min(0.05f)] public float policeTouchDetectionTime = 0.15f;
+        [Tooltip("Velocidad (m/s) con la que el policía se acerca a ti mientras sospecha.")]
+        [Min(0f)] public float policeInvestigateSpeed = 3.2f;
+        [Tooltip("Segundos que busca donde te vio por última vez antes de volver a su ronda.")]
+        [Min(0f)] public float policeSearchTime = 3f;
+        [Tooltip("Sospecha que se pierde por segundo cuando ya no te ve (1 = de llena a vacía en 1 s).")]
+        [Min(0.05f)] public float suspicionDecayPerSecond = 0.45f;
+
+        [Header("Sonido")]
+        [Range(0f, 1f)] public float sfxVolume = 0.9f;
 
         [Header("Puntaje")]
         public int graffitiPoints = 100;

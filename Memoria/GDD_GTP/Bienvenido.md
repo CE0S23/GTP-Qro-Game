@@ -7,8 +7,8 @@ desarrolladores:
   - Mauricio Gabriel Vazquez
 institucion: Universidad Tecnológica de Querétaro (UTEQ)
 materia: Creación de Videojuegos
-estado: "Beta jugable + Hito 03 (DE/AU) terminados — pendiente Parte 2: pruebas y entrega"
-fecha: 2026-11-25
+estado: "Hito 05 hecho (escenarios, objetos, policías y sonido) — faltan sonidos reales, prueba manual cronometrada, entregables actualizados y publicar en itch.io"
+fecha: 2026-11-29
 motor: Unity 6000.4.0f1 / URP 17.4.0
 lenguaje: C#
 tags: [GTP, memoria, unity, prototipo, clean-code]
@@ -21,6 +21,8 @@ tags: [GTP, memoria, unity, prototipo, clean-code]
 > - Plan y rúbrica: [[Plan de desarrollo - Evaluacion II]]
 > - Qué se construyó: [[Hito 02 - Beta jugable]] y [[Hito 03 - Game feel, IA y optimizacion]]
 > - Reporte del Profiler: [[Analisis de Optimizacion (AU 4.1)]]
+> - Parte 2 (2026-11-26): [[Hito 04 - Pruebas y publicacion]] · [[Reporte de Pruebas (SA 1.4)]] · [[Manual de Usuario (SA 1.2)]] · [[Diseno de Empaque (SA 1.3)]] · [[Publicacion itch.io (SA 1.5)]]
+> - **Hito 05 (2026-11-29):** [[Hito 05 - Diseno, policias y sonido]] — calles y edificios reales, celular, audífonos, power banks y grafitis pintados en la pared; policías que te detectan si pasas pegado y más rápido de cerca; efectos de sonido (sin música). **Estado y lista de lo que falta: sección *Qué falta* de esa nota.**
 > - Qué falta y cómo hacerlo: [[Parte 2 - Orlando (pendientes)]]
 > - Versión de Unity obligatoria para ambos: **6000.4.0f1**.
 
@@ -111,9 +113,23 @@ Ver [[Hito 02 - Beta jugable]] (25 de noviembre de 2026). Recorrido completo Men
 
 Ver [[Hito 03 - Game feel, IA y optimizacion]] (25 de noviembre de 2026). Cinemachine con transición y sacudida, post-processing y partículas, Blend Tree de locomoción, canales de eventos ScriptableObject, NavMesh para perseguidores y patrullas, y [[Analisis de Optimizacion (AU 4.1)]].
 
+## Hito 04 — Pruebas, correcciones, personajes y entrega
+
+Ver [[Hito 04 - Pruebas y publicacion]] (26 de noviembre de 2026). Reporte de pruebas con 23 errores (21 corregidos), 39/39 pruebas automáticas, manual, empaque, build release y material para itch.io. Personajes estilizados según el GDD §4.7 (shader toon con contorno grueso).
+
+## Hito 05 — Escenarios, objetos, policías y sonido
+
+Ver [[Hito 05 - Diseno, policias y sonido]] (29 de noviembre de 2026). Escenografía nueva en las 7 escenas (calles con banquetas y cruces, fachadas de barrio, plaza colonial, parque, patio industrial, mirador con la ciudad y el acueducto), objetos modelados (celular con pantalla, audífonos, power banks) y grafitis de aerosol pintados en los muros. Los policías detectan por cercanía aunque estés a su espalda, más rápido cuanto más cerca, se acercan, buscan donde te vieron y regresan a su ronda. Efectos de sonido por claves, reemplazables por los del equipo. 49/49 pruebas automáticas y build release verificada.
+
+![[Adjuntos/Capturas/h05_barrio_sigilo.jpg]]
+
 ## Próximos hitos (pendientes)
 
-Los pendientes del Hito 01 (cono de visión, componente del celular, decisión narrativa) se cumplieron en el Hito 02. Lo que sigue está en [[Parte 2 - Orlando (pendientes)]]:
+Los pendientes del Hito 01 (cono de visión, componente del celular, decisión narrativa) se cumplieron en el Hito 02. Lo que sigue está en [[Parte 2 - Orlando (pendientes)]] y en la sección *Qué falta* de [[Hito 05 - Diseno, policias y sonido]]:
+
+- Poner los sonidos reales del equipo en `Assets/Resources/Sonidos` (los nombres están en `LEEME_sonidos.md`).
+- Jugar a mano para confirmar que el sigilo sigue siendo justo con la detección nueva (ajustes en `GameConfig.asset`).
+- Volver a exportar el PDF del manual, tomar capturas nuevas y rehacer el `.zip` para itch.io.
 
 - Pruebas manuales, duración real ≥ 5 min y reporte de pruebas (≥ 5 errores por severidad).
 - Manual de usuario, diseño de empaque y publicación en itch.io.

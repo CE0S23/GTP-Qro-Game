@@ -11,15 +11,20 @@ namespace GTP
         [SerializeField] private string message = "NO ES UNA SALIDA";
         [SerializeField, TextArea] private string reflection = "Hay otras formas de sentirse mejor.";
 
-        public string Prompt => "Leer grafiti";
+        [SerializeField] private string prompt = "Leer grafiti";
+        [SerializeField] private string speaker = "Grafiti";
+
+        public string Prompt => prompt;
         public bool CanInteract => true;
 
         private string Id => gameObject.scene.name + "/" + name;
 
-        public void Configure(string graffitiText, string thought)
+        public void Configure(string graffitiText, string thought, string interactionPrompt = "Leer grafiti", string speakerName = "Grafiti")
         {
             message = graffitiText;
             reflection = thought;
+            prompt = interactionPrompt;
+            speaker = speakerName;
         }
 
         public void Interact(PlayerInteractor interactor)
@@ -34,7 +39,7 @@ namespace GTP
 
             GameUI.Instance.Dialogue.Play(new[]
             {
-                new DialogueLine("Grafiti", "«" + message + "»"),
+                new DialogueLine(speaker, "«" + message + "»"),
                 new DialogueLine("Pensamiento", reflection)
             }, null);
         }

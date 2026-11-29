@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>GTP QroCITY stories — Caja de DVD (portada, lomo y contraportada)</title>
+<link rel="stylesheet" href="estilos.css">
+<style>
+  /* Caja de DVD estándar: 130 mm contraportada + 13 mm lomo + 130 mm portada = 273 × 183 mm.
+     Se agregan 3 mm de sangrado por lado: 279 × 189 mm. Las guías punteadas marcan corte y dobleces. */
+  @page { size: 279mm 189mm; margin: 0; }
+  .pliego { position: relative; width: 279mm; height: 189mm; overflow: hidden; background: var(--noche); display: flex; }
+  .contra { width: 133mm; position: relative; }   /* 3 mm sangrado + 130 mm */
+  .lomo   { width: 13mm;  position: relative; z-index: 2; }
+  .portada{ width: 133mm; position: relative; overflow: hidden; }   /* 130 mm + 3 mm sangrado */
+
+  /* ---------- PORTADA ---------- */
+  .portada .foto { background-image: url("../../../Memoria/GDD_GTP/Adjuntos/Capturas/09_rutamal_redada.jpg");
+    background-position: 30% 40%; filter: saturate(1.2) brightness(0.95); }
+  .portada .velo { position: absolute; inset: 0;
+    background:
+      radial-gradient(60mm 45mm at 10% 8%, rgba(255, 59, 59, 0.45), transparent 70%),
+      radial-gradient(60mm 45mm at 95% 12%, rgba(59, 107, 255, 0.5), transparent 70%),
+      linear-gradient(180deg, rgba(7, 8, 26, 0.15) 0%, rgba(7, 8, 26, 0.05) 35%, rgba(7, 8, 26, 0.85) 62%, var(--noche) 80%); }
+  .portada .contenido { position: absolute; left: 3mm; right: 3mm; top: 3mm; bottom: 3mm; padding: 8mm 9mm 8mm 9mm;
+    display: flex; flex-direction: column; }
+  .portada .sello { font-family: var(--titulo); font-size: 7.5pt; letter-spacing: 0.22em; text-transform: uppercase; color: var(--texto-suave);
+    display: flex; justify-content: space-between; align-items: center; }
+  .portada .logo { margin-top: auto; }
+  .portada .logo .gtp { font-size: 74pt; display: block; }
+  .portada .logo .qro { font-size: 40pt; display: block; margin-top: 1mm; }
+  .portada .logo .stories { font-size: 30pt; display: block; margin: -1mm 0 0 30mm; }
+  .portada .lema { margin-top: 5mm; font-family: var(--titulo); font-size: 13pt; letter-spacing: 0.06em; color: #fff; }
+  .portada .lema span { color: var(--ambar); }
+  .portada .pie { margin-top: 7mm; display: flex; align-items: flex-end; justify-content: space-between; }
+  .portada .clasificacion { width: 15mm; height: 18mm; }
+  .portada .clasificacion .edad { font-size: 20pt; }
+  .portada .clasificacion .nota { font-size: 4.6pt; margin-top: 1mm; text-align: center; }
+  .portada .plataforma { text-align: right; font-family: var(--titulo); font-size: 8pt; letter-spacing: 0.12em; text-transform: uppercase; color: var(--texto-suave); }
+  .portada .plataforma strong { display: block; color: #fff; font-size: 11pt; letter-spacing: 0.08em; }
+  .portada .bateria { font-size: 12pt; position: absolute; top: 18mm; right: 12mm; }
+
+  /* ---------- LOMO ---------- */
+  .lomo { background: linear-gradient(180deg, #1a0f2e, var(--noche) 30%, var(--noche) 70%, #0d1d3a); display: flex; flex-direction: column;
+    align-items: center; justify-content: space-between; padding: 9mm 0; border-left: 0.2mm solid rgba(255,255,255,0.08); border-right: 0.2mm solid rgba(255,255,255,0.08); }
+  .lomo .vertical { writing-mode: vertical-rl; transform: rotate(180deg); white-space: nowrap; font-family: var(--titulo); }
+  .lomo .titulo-lomo { font-size: 17pt; line-height: 1; }
+  .lomo .titulo-lomo .g { color: var(--ambar); font-weight: 700; }
+  .lomo .titulo-lomo .q { color: #fff; }
+  .lomo .titulo-lomo .s { color: var(--magenta); font-family: "Segoe Script", cursive; font-size: 13pt; }
+  .lomo .clasificacion { width: 9mm; height: 10mm; }
+  .lomo .clasificacion .edad { font-size: 11pt; }
+  .lomo .clasificacion .nota { display: none; }
+  .lomo .uteq { font-size: 7pt; letter-spacing: 0.2em; color: var(--texto-suave); }
+
+  /* ---------- CONTRAPORTADA ---------- */
+  .contra { background:
+      radial-gradient(70mm 50mm at 100% 0%, rgba(255, 63, 164, 0.22), transparent 70%),
+      radial-gradient(80mm 60mm at 0% 100%, rgba(51, 217, 255, 0.16), transparent 70%),
+      var(--noche); }
+  .contra .contenido { position: absolute; left: 3mm; right: 0; top: 3mm; bottom: 3mm; padding: 8mm 8mm 7mm 9mm;
+    display: flex; flex-direction: column; gap: 3.2mm; font-size: 7.4pt; line-height: 1.38; color: var(--texto-suave); }
+  .contra h2 { font-family: var(--titulo); font-weight: 700; color: #fff; font-size: 15pt; line-height: 1.05; letter-spacing: 0.01em; }
+  .contra h2 em { font-style: normal; color: var(--ambar); }
+  .contra .sinopsis { color: var(--texto); font-size: 8pt; }
+  .contra .capturas { display: grid; grid-template-columns: 1fr 1fr; gap: 2mm; }
+  .contra figure { position: relative; height: 27mm; border-radius: 1.2mm; overflow: hidden; border: 0.3mm solid rgba(255,255,255,0.15); }
+  .contra figure img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .contra figcaption { position: absolute; left: 0; right: 0; bottom: 0; padding: 1.6mm 2mm 1mm; font-family: var(--titulo); font-size: 6.6pt;
+    letter-spacing: 0.04em; color: #fff; background: linear-gradient(0deg, rgba(7,8,26,0.92), transparent); }
+  .contra .rasgos { list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: 1.2mm 4mm; }
+  .contra .rasgos li { padding-left: 3mm; position: relative; color: var(--texto); }
+  .contra .rasgos li::before { content: ""; position: absolute; left: 0; top: 1.3mm; width: 1.3mm; height: 1.3mm; border-radius: 50%; background: var(--magenta); }
+  .contra .rasgos li:nth-child(2n)::before { background: var(--cian); }
+  .contra .fila { display: flex; gap: 3mm; align-items: stretch; }
+  .contra .requisitos { flex: 1; border: 0.3mm solid rgba(255,255,255,0.18); border-radius: 1.2mm; padding: 2mm 2.6mm; }
+  .contra .requisitos h3, .contra .aviso h3 { font-family: var(--titulo); font-size: 7.6pt; letter-spacing: 0.14em; text-transform: uppercase; color: #fff; margin-bottom: 0.8mm; }
+  .contra .requisitos table { border-collapse: collapse; width: 100%; font-size: 6.6pt; }
+  .contra .requisitos td { padding: 0.2mm 0; vertical-align: top; }
+  .contra .requisitos td:first-child { color: var(--texto-suave); width: 16mm; }
+  .contra .requisitos td:last-child { color: var(--texto); }
+  .contra .aviso { width: 43mm; border-radius: 1.2mm; padding: 2mm 2.6mm; background: rgba(255, 59, 59, 0.12); border: 0.3mm solid rgba(255, 59, 59, 0.5); font-size: 6.6pt; color: var(--texto); }
+  .contra .aviso strong { color: #fff; }
+  .contra .pie { margin-top: auto; display: flex; align-items: flex-end; gap: 3mm; font-size: 6.2pt; }
+  .contra .pie .clasificacion { width: 12mm; height: 14mm; flex: none; }
+  .contra .pie .clasificacion .edad { font-size: 15pt; }
+  .contra .pie .clasificacion .nota { font-size: 3.8pt; margin-top: 0.6mm; text-align: center; }
+  .contra .creditos { flex: 1; }
+  .contra .creditos strong { color: #fff; }
+  .contra .institucion { text-align: right; font-family: var(--titulo); font-size: 7pt; letter-spacing: 0.06em; color: #fff; line-height: 1.2; }
+  .contra .institucion span { display: block; color: var(--texto-suave); font-size: 6pt; letter-spacing: 0.12em; text-transform: uppercase; }
+
+  /* ---------- Guías (corte y dobleces) ---------- */
+  .guia { position: absolute; pointer-events: none; border: 0 dashed rgba(255,255,255,0.35); }
+  .guia.corte { left: 3mm; right: 3mm; top: 3mm; bottom: 3mm; border-width: 0.15mm; }
+  .guia.doblez { top: 0; bottom: 0; width: 0; border-left-width: 0.15mm; }
+  body.sin-guias .guia { display: none; }
+</style>
+</head>
+<body>
+<div class="pliego">
+
+  <!-- CONTRAPORTADA -->
+  <section class="contra">
+    <div class="contenido">
+      <h2>¿Seguir buscando… <em>o ir con los tuyos?</em></h2>
+      <p class="sinopsis">Atardecer en Querétaro. Tu celular marca 12 %, tu novia no contesta y el Punto del barrio parece la única salida. Cruza calles vigiladas, escóndete de las patrullas y huye del peligro durante una sola noche. En la Encrucijada tomarás una decisión que no se puede deshacer: dos rutas, dos amaneceres muy distintos en el Spot.</p>
+      <div class="capturas">
+        <figure><img src="../../../Memoria/GDD_GTP/Adjuntos/Capturas/05_barrio_sigilo.jpg" alt=""><figcaption>Evita los conos de visión</figcaption></figure>
+        <figure><img src="../../../Memoria/GDD_GTP/Adjuntos/Capturas/06_encrucijada_decision.jpg" alt=""><figcaption>Una decisión, dos finales</figcaption></figure>
+        <figure><img src="../../../Memoria/GDD_GTP/Adjuntos/Capturas/10_rutamal_ganzua.jpg" alt=""><figcaption>Fuerza la cerradura</figcaption></figure>
+        <figure><img src="../../../Memoria/GDD_GTP/Adjuntos/Capturas/14_final_bien_amanecer.jpg" alt=""><figcaption>Llega al Spot al amanecer</figcaption></figure>
+      </div>
+      <ul class="rasgos">
+        <li>Sigilo con conos de visión y foco de helicóptero</li>
+        <li>La batería del celular es tu tiempo</li>
+        <li>Escóndete, agáchate o corre: sin armas</li>
+        <li>Minijuegos de ganzúa y encendedor</li>
+        <li>Puntaje, récord y 3 intentos por nivel</li>
+        <li>Una historia con mensaje contra las drogas</li>
+      </ul>
+      <div class="fila">
+        <div class="requisitos">
+          <h3>Requisitos mínimos</h3>
+          <table>
+            <tr><td>Sistema</td><td>Windows 10 / 11 de 64 bits</td></tr>
+            <tr><td>Procesador</td><td>Doble núcleo, 2 GHz</td></tr>
+            <tr><td>Memoria</td><td>4 GB de RAM</td></tr>
+            <tr><td>Gráficos</td><td>Compatibles con DirectX 11</td></tr>
+            <tr><td>Disco</td><td>150 MB libres</td></tr>
+            <tr><td>Control</td><td>Teclado (mouse opcional)</td></tr>
+          </table>
+        </div>
+        <div class="aviso">
+          <h3>Aviso</h3>
+          Trata el consumo de drogas, la soledad y la violencia urbana. Su mensaje es contra el uso de drogas.<br><br>
+          ¿Necesitas ayuda? <strong>Línea de la Vida 800 911 2000</strong> · gratuita, 24 h.
+        </div>
+      </div>
+      <div class="pie">
+        <div class="clasificacion"><span class="edad">16+</span><span class="nota">Clasificación<br>sugerida</span></div>
+        <div class="creditos">Un juego de <strong>César Osvaldo Ramírez Pérez</strong>, <strong>Orlando Rubio Cabrera</strong> y <strong>Mauricio Gabriel Vázquez</strong>. Proyecto Integrador · Creación de Videojuegos · 2026. Hecho con Unity 6. Beta 1.0.</div>
+        <div class="institucion">UTEQ<span>Universidad Tecnológica<br>de Querétaro</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- LOMO -->
+  <section class="lomo">
+    <div class="clasificacion"><span class="edad">16+</span><span class="nota"></span></div>
+    <div class="vertical titulo-lomo"><span class="g">GTP</span> <span class="q">QroCITY</span> <span class="s">stories</span></div>
+    <div class="vertical uteq">UTEQ · 2026</div>
+  </section>
+
+  <!-- PORTADA -->
+  <section class="portada">
+    <div class="foto"></div>
+    <div class="velo"></div>
+    <div class="bateria"><span class="cuerpo-bat"></span>12%</div>
+    <div class="contenido">
+      <div class="sello"><span>UTEQ · Proyecto Integrador</span></div>
+      <div class="logo">
+        <span class="gtp">GTP</span>
+        <span class="qro">Qro<b>CITY</b></span>
+        <span class="stories">stories</span>
+      </div>
+      <div class="lema">Una noche. <span>Una decisión.</span> Dos finales.</div>
+      <div class="pie">
+        <div class="clasificacion"><span class="edad">16+</span><span class="nota">Clasificación<br>sugerida</span></div>
+        <div class="plataforma"><strong>PC · Windows</strong>Aventura de sigilo · 1 jugador</div>
+      </div>
+    </div>
+  </section>
+
+  <div class="guia corte"></div>
+  <div class="guia doblez" style="left: 133mm"></div>
+  <div class="guia doblez" style="left: 146mm"></div>
+</div>
+</body>
+</html>

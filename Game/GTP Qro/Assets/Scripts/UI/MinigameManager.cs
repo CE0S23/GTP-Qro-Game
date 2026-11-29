@@ -31,6 +31,8 @@ namespace GTP
         private int mashTarget;
 
         public bool IsOpen => root.activeSelf;
+        /// <summary>True si el último minijuego terminó porque el jugador lo abandonó con Esc (no por fallar).</summary>
+        public bool LastWasAbandoned { get; private set; }
 
         public static MinigameManager Build(Transform canvas)
         {
@@ -91,6 +93,7 @@ namespace GTP
         {
             mode = newMode;
             onFinished = finished;
+            LastWasAbandoned = false;
             openedFrame = Time.frameCount;
             titleText.text = title;
             instructionsText.text = instructions;
@@ -120,6 +123,7 @@ namespace GTP
 
             if (k.escapeKey.wasPressedThisFrame)
             {
+                LastWasAbandoned = true;
                 Finish(false);
                 return;
             }
@@ -146,6 +150,7 @@ namespace GTP
                 hits++;
                 needleSpeed = Mathf.Sign(needleSpeed) * (Mathf.Abs(needleSpeed) + 0.25f);
                 statusText.text = "¡Clic! " + hits + "/" + HitsNeeded;
+                GameAudio.Play(SoundKeys.LockpickClick);
                 if (hits >= HitsNeeded) { Finish(true); return; }
                 NewZone();
             }
@@ -153,6 +158,7 @@ namespace GTP
             {
                 misses++;
                 statusText.text = "Fallo " + misses + "/" + MissesAllowed;
+                GameAudio.Play(SoundKeys.LockpickFail);
                 if (misses >= MissesAllowed) Finish(false);
             }
         }
@@ -161,7 +167,10 @@ namespace GTP
         {
             mashProgress = Mathf.Max(0f, mashProgress - 0.18f * Time.unscaledDeltaTime);
             if (k.spaceKey.wasPressedThisFrame)
+            {
                 mashProgress += 1f / mashTarget;
+                GameAudio.Play(SoundKeys.Lighter, 0.7f, 0.15f);
+            }
             fill.anchorMax = new Vector2(Mathf.Clamp01(mashProgress), 1f);
             statusText.text = mashProgress < 0.5f ? "La llama se apaga..." : "Casi...";
             if (mashProgress >= 1f) Finish(true);

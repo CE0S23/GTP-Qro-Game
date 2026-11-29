@@ -50,6 +50,8 @@ namespace GTP
             this.keepState = keepState;
             openedFrame = Time.frameCount;
             root.SetActive(true);
+            // Error E-16: un pensamiento previo quedaba oculto detrás de la caja y se perdía a medias.
+            GameUI.Instance?.Hud.ClearThought();
             ShowLine();
             if (!keepState) GameManager.Instance?.SetState(GameState.Narrativa);
         }
@@ -78,6 +80,7 @@ namespace GTP
             if (!advance) return;
 
             index++;
+            GameAudio.Play(SoundKeys.Dialogue, 0.35f);
             if (index < lines.Length)
             {
                 ShowLine();

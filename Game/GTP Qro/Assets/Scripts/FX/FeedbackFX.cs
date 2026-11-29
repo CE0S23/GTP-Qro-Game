@@ -87,7 +87,8 @@ namespace GTP
         private void Update()
         {
             PlayerStealth player = PlayerStealth.Current;
-            if (player == null || !player.IsDetectable || !player.Movement.IsRunning) return;
+            // Error E-18: salía polvo al "correr" contra una pared; ahora exige desplazamiento real.
+            if (player == null || !player.IsDetectable || !player.Movement.IsRunning || player.Movement.CurrentSpeed < 1f) return;
             dustTimer -= Time.deltaTime;
             if (dustTimer > 0f) return;
             dustTimer = dustInterval;

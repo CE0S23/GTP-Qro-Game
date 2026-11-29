@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>GTP QroCITY stories — Etiqueta del disco</title>
+<link rel="stylesheet" href="estilos.css">
+<style>
+  /* Disco de 120 mm con orificio central de 15 mm y zona sin impresión de 41 mm (anillo transparente).
+     Hoja de 126 × 126 mm (3 mm de margen por lado). */
+  @page { size: 126mm 126mm; margin: 0; }
+  .hoja { width: 126mm; height: 126mm; position: relative; background: #fff; }
+  .disco { position: absolute; left: 3mm; top: 3mm; width: 120mm; height: 120mm; border-radius: 50%; overflow: hidden; background: var(--noche); }
+  .disco .foto { background-image: url("../../../Memoria/GDD_GTP/Adjuntos/Capturas/05_barrio_sigilo.jpg"); background-position: 52% 55%;
+    filter: saturate(1.2) brightness(0.8); }
+  .disco .velo { position: absolute; inset: 0;
+    background: radial-gradient(circle at 50% 50%, #1a1f4a 0 22mm, #11143a 40mm, var(--noche) 60mm),
+                radial-gradient(40mm 30mm at 15% 20%, rgba(255,59,59,0.35), transparent 70%),
+                radial-gradient(40mm 30mm at 85% 20%, rgba(59,107,255,0.4), transparent 70%); }
+  .centro { position: absolute; left: 50%; top: 50%; width: 41mm; height: 41mm; margin: -20.5mm 0 0 -20.5mm; border-radius: 50%;
+    background: #fff; border: 0.3mm solid #ccc; }
+  .orificio { position: absolute; left: 50%; top: 50%; width: 15mm; height: 15mm; margin: -7.5mm 0 0 -7.5mm; border-radius: 50%;
+    background: #fff; border: 0.3mm dashed #999; }
+  .logo { position: absolute; left: 0; right: 0; top: 12mm; text-align: center; }
+  .logo .gtp { font-size: 34pt; display: block; }
+  .logo .qro { font-size: 18pt; display: block; }
+  .logo .stories { font-size: 14pt; display: block; margin: -1mm 0 0 18mm; }
+  .info { position: absolute; left: 0; right: 0; bottom: 13mm; text-align: center; font-family: var(--titulo); }
+  .info .lema { font-size: 8pt; letter-spacing: 0.08em; color: #fff; }
+  .info .datos { margin-top: 1.5mm; font-size: 5.8pt; letter-spacing: 0.16em; text-transform: uppercase; color: var(--texto-suave); }
+  .lateral { position: absolute; top: 50%; transform: translateY(-50%); font-family: var(--titulo); text-align: center; }
+  .lateral.izq { left: 9mm; }
+  .lateral.der { right: 8mm; font-size: 6pt; letter-spacing: 0.1em; color: var(--texto-suave); line-height: 1.3; }
+  .lateral .clasificacion { width: 10mm; height: 12mm; }
+  .lateral .clasificacion .edad { font-size: 12pt; }
+  .lateral .clasificacion .nota { font-size: 3.4pt; margin-top: 0.5mm; }
+  .lateral.der b { display: block; color: #fff; font-size: 7pt; }
+</style>
+</head>
+<body>
+<div class="hoja">
+  <div class="disco">
+    <div class="velo"></div>
+    <div class="logo"><span class="gtp">GTP</span><span class="qro">Qro<b>CITY</b></span><span class="stories">stories</span></div>
+    <div class="lateral izq"><div class="clasificacion"><span class="edad">16+</span><span class="nota">Sugerida</span></div></div>
+    <div class="lateral der"><b>Disco 1 / 1</b>Windows<br>10 / 11<br>64 bits</div>
+    <div class="info">
+      <div class="lema">Una noche. Una decisión. Dos finales.</div>
+      <div class="datos">Beta 1.0 · UTEQ · Creación de Videojuegos · 2026</div>
+    </div>
+  </div>
+  <div class="centro"></div>
+  <div class="orificio"></div>
+</div>
+</body>
+</html>

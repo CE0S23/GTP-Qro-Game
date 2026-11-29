@@ -120,6 +120,13 @@ namespace GTP
             thoughtUntil = Time.unscaledTime + seconds;
         }
 
+        /// <summary>Quita el pensamiento en pantalla (p. ej., al abrir un diálogo que lo taparía).</summary>
+        public void ClearThought()
+        {
+            thoughtText.text = "";
+            thoughtUntil = 0f;
+        }
+
         public void ShowToast(string text)
         {
             toastText.text = Time.unscaledTime < toastUntil && !string.IsNullOrEmpty(toastText.text)

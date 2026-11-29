@@ -32,7 +32,7 @@ Fuente: `Videojuegos - Lista de Cotejo para Evaluación II.pdf` (raíz del proye
 | --- | --- | --- | --- |
 | **Parte 1 — Desarrollo** | César Osvaldo Ramírez Pérez | Beta jugable completo de principio a fin (7 escenas), sistemas de puntaje, intentos, batería, sigilo, decisión y dos finales; pruebas automatizadas de humo; compilación de Windows verificada; repositorio. | ✅ Terminado el 2026-11-25 |
 | **Hito 03 — DE/AU** | César Osvaldo Ramírez Pérez | Cinemachine con transiciones y sacudida, post-processing y partículas, Blend Tree, canales de eventos SO, NavMesh, análisis del Profiler, correcciones del beta, menú de compilación. | ✅ Terminado el 2026-11-25 |
-| **Parte 2 — Pruebas y entrega** | Orlando Rubio Cabrera | Jugar y cronometrar, reporte de pruebas (SA 1.4), corrección de errores encontrados, manual (SA 1.2), empaque (SA 1.3), publicación (SA 1.5). | ⏳ Pendiente — ver [[Parte 2 - Orlando (pendientes)]] |
+| **Parte 2 — Pruebas y entrega** | Orlando Rubio Cabrera | Jugar y cronometrar, reporte de pruebas (SA 1.4), corrección de errores encontrados, manual (SA 1.2), empaque (SA 1.3), publicación (SA 1.5). | 🟡 Casi terminado (2026-11-26) — [[Hito 04 - Pruebas y publicacion]]; faltan cronometraje manual y subir a itch.io |
 
 ## 3. Cómo cubre el beta el punto SA 1.1
 
@@ -72,4 +72,9 @@ Registrar aquí cualquier cambio de alcance: fecha, qué cambió, por qué y qui
 | Fecha | Cambio | Motivo | Quién |
 | --- | --- | --- | --- |
 | 2026-11-25 | Se implementa el recorrido completo en greybox (antes: solo movimiento) | Requisito SA 1.1 de la Evaluación II | César |
+| 2026-11-26 | Hito 04: "3 intentos por nivel" se aplica en el código (antes se arrastraban); reintento con batería mínima de 5 %; zonas de evento de lado a lado; tiempo de partida en el resumen | Errores E-01, E-03, E-08/E-09 del reporte de pruebas; evidencia de SA 1.1 | Orlando |
+| 2026-11-26 | Hito 04: personajes estilizados con shader toon y contorno (GDD §4.7) en lugar de cápsulas; modelos 3D en vez de sprites | Documento de entrega final; el motor ya es 3D (Cinemachine, NavMesh, Blend Tree) | Orlando |
+| 2026-11-29 | Hito 05: escenografía nueva (calles, fachadas, objetos, grafitis pintados) generada por el constructor de escenas, sin cambiar posiciones ni colliders de juego | El greybox no transmitía la ciudad; se pidió mejorar edificios, calles y objetos | Orlando |
+| 2026-11-29 | Hito 05: la detección deja de ser 2 s fijos: policías detectan por cercanía (aunque sea por la espalda), más rápido de cerca (0.15–1.1 s), se acercan y buscan; foco 1.2 s | Los policías tardaban demasiado y solo veían dentro del cono | Orlando |
+| 2026-11-29 | Hito 05: efectos de sonido por claves (sin música); provisionales sintetizados hasta tener los del equipo | Se pidieron sonidos de acciones; el equipo pasará los suyos | Orlando |
 | 2026-11-25 | Hito 03: se agregan Cinemachine 3.1.8, post-processing, partículas, Blend Tree, canales de eventos SO y NavMesh; se bajan sombras y se apaga SSAO del perfil PC | Adelantar DE/AU con la Parte 1 cerrada; la GPU integrada no llegaba a 60 FPS | César |

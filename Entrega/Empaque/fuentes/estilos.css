@@ -1,0 +1,57 @@
+/* Estilos compartidos del empaque de GTP QroCITY stories (caja de DVD, etiqueta del disco y portada de itch.io).
+   Paleta tomada del juego: azul noche, ámbar del título, magenta de los grafitis, cian de las baterías,
+   rojo/azul de las patrullas. Fuentes del sistema (Windows 10/11): Bahnschrift y Segoe UI. */
+:root {
+  --noche: #07081a;
+  --noche-2: #11143a;
+  --ambar: #ffc94d;
+  --magenta: #ff3fa4;
+  --cian: #33d9ff;
+  --rojo: #ff3b3b;
+  --azul: #3b6bff;
+  --texto: #eef0ff;
+  --texto-suave: #b8bce0;
+  --titulo: "Bahnschrift SemiBold Condensed", "Bahnschrift", "Arial Narrow", sans-serif;
+  --cuerpo: "Segoe UI", "Bahnschrift", Arial, sans-serif;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body { background: #444; }
+body { font-family: var(--cuerpo); color: var(--texto); -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+
+.foto { position: absolute; inset: 0; background-size: cover; background-position: center; }
+
+/* Bloque del título (portada, etiqueta e itch.io) */
+.logo { line-height: 0.86; text-transform: none; }
+.logo .gtp {
+  font-family: var(--titulo); font-weight: 700; color: var(--ambar); letter-spacing: 0.02em;
+  text-shadow: 0 0 0.12em rgba(255, 201, 77, 0.65), 0 0 0.5em rgba(255, 140, 40, 0.35);
+}
+.logo .qro { font-family: var(--titulo); font-weight: 700; color: #fff; letter-spacing: 0.01em; }
+.logo .qro b { color: var(--cian); font-weight: 700; text-shadow: 0 0 0.25em rgba(51, 217, 255, 0.55); }
+.logo .stories {
+  font-family: "Segoe Script", "Brush Script MT", cursive; color: var(--magenta); font-weight: 700;
+  text-shadow: 0 0 0.25em rgba(255, 63, 164, 0.7);
+}
+
+.clasificacion {
+  display: inline-flex; flex-direction: column; align-items: center; justify-content: center;
+  border: 0.5mm solid #fff; background: #000; color: #fff; font-family: var(--titulo); line-height: 1;
+}
+.clasificacion .edad { font-weight: 700; }
+.clasificacion .nota { text-transform: uppercase; letter-spacing: 0.05em; opacity: 0.85; }
+
+.bateria {
+  display: inline-flex; align-items: center; gap: 0.15em; font-family: var(--titulo); color: var(--rojo);
+}
+.bateria .cuerpo-bat {
+  position: relative; width: 1.6em; height: 0.8em; border: 0.09em solid currentColor; border-radius: 0.12em;
+}
+.bateria .cuerpo-bat::before {
+  content: ""; position: absolute; left: 0.08em; top: 0.08em; bottom: 0.08em; width: 0.22em; background: currentColor;
+}
+.bateria .cuerpo-bat::after {
+  content: ""; position: absolute; right: -0.22em; top: 0.2em; width: 0.12em; height: 0.3em; background: currentColor;
+  border-radius: 0 0.05em 0.05em 0;
+}

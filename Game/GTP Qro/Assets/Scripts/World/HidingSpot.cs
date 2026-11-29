@@ -17,12 +17,14 @@ namespace GTP
 
             if (occupant != null)
             {
+                GameAudio.PlayAt(SoundKeys.HideOut, transform.position);
                 occupant.ExitHiding();
                 occupant = null;
                 return;
             }
 
             occupant = stealth;
+            GameAudio.PlayAt(SoundKeys.HideIn, transform.position);
             stealth.EnterHiding(this);
             GameUI.Instance?.Hud.ShowThought("Aquí no me ven... (E para salir)", 2f);
         }

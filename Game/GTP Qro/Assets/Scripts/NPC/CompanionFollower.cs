@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.AI;
 
 namespace GTP
 {
@@ -71,8 +72,16 @@ namespace GTP
 
             if (distance > teleportDistance)
             {
-                body.position = new Vector3(target.x, transform.position.y, target.z);
+                // Error E-12: el punto junto al jugador podía caer dentro de un auto, árbol o pared.
+                // Se busca el punto caminable del NavMesh más cercano; sin NavMesh, se usa el del jugador.
+                Vector3 destination = target;
+                if (NavMesh.SamplePosition(target, out NavMeshHit hit, 2.5f, NavMesh.AllAreas))
+                    destination = hit.position;
+                else
+                    destination = player.transform.position;
+                body.position = new Vector3(destination.x, transform.position.y, destination.z);
                 body.linearVelocity = Vector3.zero;
+                nav.Invalidate();
                 return;
             }
 

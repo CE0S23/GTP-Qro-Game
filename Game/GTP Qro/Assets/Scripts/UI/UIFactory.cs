@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.Events;
+using UnityEngine.EventSystems;
 using UnityEngine.UI;
 
 namespace GTP
@@ -83,9 +84,28 @@ namespace GTP
             colors.pressedColor = new Color(0.3f, 0.4f, 0.8f);
             colors.selectedColor = new Color(0.35f, 0.5f, 0.95f);
             button.colors = colors;
+            button.onClick.AddListener(() => GameAudio.Play(SoundKeys.UiClick, 0.6f));
             button.onClick.AddListener(onClick);
             Label(rt, "Texto", text, 30, TextAnchor.MiddleCenter, Color.white, Vector2.zero, Vector2.one);
             return button;
+        }
+
+        /// <summary>Selecciona un botón para poder usar el panel con teclado (flechas + Enter).</summary>
+        public static void Select(Selectable selectable)
+        {
+            EventSystem system = EventSystem.current;
+            if (system == null || selectable == null) return;
+            system.SetSelectedGameObject(selectable.gameObject);
+        }
+
+        /// <summary>Quita la selección si quedó dentro de un panel que se oculta.</summary>
+        public static void ClearSelectionInside(Transform panel)
+        {
+            EventSystem system = EventSystem.current;
+            if (system == null || panel == null) return;
+            GameObject selected = system.currentSelectedGameObject;
+            if (selected != null && selected.transform.IsChildOf(panel))
+                system.SetSelectedGameObject(null);
         }
     }
 }

@@ -50,7 +50,11 @@ namespace GTP
             playerInside = true;
             if (locked)
             {
-                if (IsPlaying()) GameUI.Instance?.Hud.ShowThought(lockedThought, 2.5f);
+                if (IsPlaying())
+                {
+                    GameUI.Instance?.Hud.ShowThought(lockedThought, 2.5f);
+                    GameAudio.PlayAt(SoundKeys.LockedExit, transform.position, 0.7f);
+                }
                 return;
             }
             TryComplete();

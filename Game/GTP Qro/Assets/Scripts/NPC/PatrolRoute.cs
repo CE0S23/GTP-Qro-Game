@@ -26,7 +26,21 @@ namespace GTP
         private Vector3 startPosition;
         private Quaternion startRotation;
 
-        public bool Hold { get; set; }
+        private bool hold;
+
+        /// <summary>
+        /// Detiene la ronda (el policía investiga o busca por su cuenta). Al soltarla se recalcula la ruta,
+        /// porque el NPC pudo moverse lejos del camino que tenía guardado.
+        /// </summary>
+        public bool Hold
+        {
+            get => hold;
+            set
+            {
+                if (hold && !value) nav.Invalidate();
+                hold = value;
+            }
+        }
 
         public void Configure(Vector3[] points, float moveSpeed, float wait, bool usePingPong, bool rotate = true,
                               bool navMesh = false)

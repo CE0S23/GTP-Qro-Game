@@ -15,6 +15,9 @@ namespace GTP
         [SerializeField] private GameObject visualRoot;
 
         private PlayerMovement movement;
+        private Rigidbody body;
+        private RigidbodyConstraints constraintsBeforeHiding;
+        private bool frozenWhileHidden;
         private float crouchMultiplier = 0.6f;
         private float runMultiplier = 1.25f;
 
@@ -42,6 +45,7 @@ namespace GTP
         private void Awake()
         {
             movement = GetComponent<PlayerMovement>();
+            body = GetComponent<Rigidbody>();
             Current = this;
         }
 
@@ -62,6 +66,14 @@ namespace GTP
             IsHidden = true;
             CurrentHidingSpot = spot;
             movement.enabled = false;
+            // Error E-11: escondido, una patrulla (cinemática) que pasaba junto al contenedor empujaba al jugador.
+            // Se congela su posición mientras está dentro.
+            if (body != null && !frozenWhileHidden)
+            {
+                constraintsBeforeHiding = body.constraints;
+                body.constraints = RigidbodyConstraints.FreezeAll;
+                frozenWhileHidden = true;
+            }
             if (visualRoot != null) visualRoot.SetActive(false);
         }
 
@@ -69,6 +81,11 @@ namespace GTP
         {
             IsHidden = false;
             CurrentHidingSpot = null;
+            if (body != null && frozenWhileHidden)
+            {
+                body.constraints = constraintsBeforeHiding;
+                frozenWhileHidden = false;
+            }
             movement.enabled = true;
             if (visualRoot != null) visualRoot.SetActive(true);
         }

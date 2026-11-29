@@ -54,12 +54,14 @@ namespace GTP
             NewSession();
             GameUI.Create(transform, Session);
             gameObject.AddComponent<FeedbackFX>();
+            gameObject.AddComponent<GameAudio>(); // efectos de sonido (sin música)
             SceneManager.sceneLoaded += OnSceneLoaded;
         }
 
         private void OnDestroy()
         {
             if (Instance != this) return;
+            Cursor.visible = true;
             SceneManager.sceneLoaded -= OnSceneLoaded;
             Instance = null;
         }
@@ -84,6 +86,10 @@ namespace GTP
 
             if (State == GameState.Exploracion)
                 Session.DrainBattery(Config.batteryDrainPerMinute / 60f * Time.deltaTime);
+
+            // Duración de la partida (diálogos, minijuegos y Game Over cuentan; menú y pausa no).
+            if (State != GameState.Menu && State != GameState.Pausa)
+                Session.AddPlayTime(Time.unscaledDeltaTime);
         }
 
         // ---------------- Sesión ----------------
@@ -108,6 +114,8 @@ namespace GTP
             State = newState;
             LastStateChangeFrame = Time.frameCount;
             Time.timeScale = newState == GameState.Exploracion || newState == GameState.Menu || newState == GameState.Final ? 1f : 0f;
+            // El cursor solo estorba al explorar (error E-21); en menús, diálogos y decisiones se necesita.
+            Cursor.visible = newState != GameState.Exploracion;
             StateChanged?.Invoke(newState);
         }
 
@@ -149,6 +157,7 @@ namespace GTP
         {
             if (State == GameState.GameOver || State == GameState.Final) return;
             SetState(GameState.GameOver);
+            GameAudio.Play(SoundKeys.GameOver);
             GameUI.Instance.GameOver.Show(reason, Session.Score);
         }
 
@@ -200,8 +209,17 @@ namespace GTP
                 return;
             }
 
+            // Play directo en una escena de ruta (pruebas en el editor): la ruta se deduce de la escena
+            // para que el Spot muestre el final correcto (error E-14).
+            if (scene.name == SceneNames.RutaMal) Session.TryChooseRoute(Route.Mal);
+            else if (scene.name == SceneNames.RutaBien) Session.TryChooseRoute(Route.Bien);
+
             if (pendingMarkLevelStart)
+            {
+                // Regla del juego: 3 intentos por nivel (error E-03: antes se arrastraban los perdidos).
+                Session.RefillLives();
                 Session.MarkLevelStart();
+            }
             pendingMarkLevelStart = true;
 
             invulnerableUntil = Time.time + 1f;

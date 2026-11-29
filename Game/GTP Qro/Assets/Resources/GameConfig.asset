@@ -21,8 +21,17 @@ MonoBehaviour:
   crouchMultiplier: 0.5
   crouchDetectionMultiplier: 0.6
   runDetectionMultiplier: 1.25
-  detectionTime: 2
+  detectionTime: 1.2
   invulnerabilityAfterRespawn: 2
+  policeFarDetectionTime: 1.1
+  policeNearDetectionTime: 0.35
+  policeProximityRadius: 2.6
+  policeTouchRadius: 1.4
+  policeTouchDetectionTime: 0.15
+  policeInvestigateSpeed: 3.2
+  policeSearchTime: 3
+  suspicionDecayPerSecond: 0.45
+  sfxVolume: 0.9
   graffitiPoints: 100
   pickupPoints: 50
   stealthBonusPoints: 200

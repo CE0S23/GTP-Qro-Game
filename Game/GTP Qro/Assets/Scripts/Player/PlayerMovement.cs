@@ -4,8 +4,8 @@ using UnityEngine.InputSystem;
 namespace GTP
 {
     /// <summary>
-    /// Movimiento cardinal sobre X/Z para la cámara cenital. Acciones: caminar (WASD/flechas),
-    /// correr (Shift) y agacharse (C, alterna). Solo maneja física y desplazamiento.
+    /// Movimiento en ocho direcciones sobre X/Z para la cámara cenital. Acciones: caminar (WASD/flechas),
+    /// correr (Shift), agacharse (C, alterna) y brincar (Espacio). Solo maneja física y desplazamiento.
     /// </summary>
     [RequireComponent(typeof(Rigidbody))]
     [DisallowMultipleComponent]
@@ -15,16 +15,27 @@ namespace GTP
         [Tooltip("Hijo visual que gira hacia la dirección de movimiento (el Rigidbody no rota).")]
         [SerializeField] private Transform facingPivot;
         [SerializeField] private Transform crouchVisual;
+        [Tooltip("Altura del brinco en metros. Menor a 0.8 para no saltar las bardas bajas del límite del mapa.")]
+        [SerializeField, Range(0.1f, 0.75f)] private float jumpHeight = 0.6f;
+        [Tooltip("Gravedad propia del jugador (m/s²). Más alta = brinco más rápido y menos flotado.")]
+        [SerializeField, Min(1f)] private float gravity = 25f;
 
         private Rigidbody body;
         private Vector2 moveInput;
         private float runMultiplier = 1.6f;
         private float crouchMultiplier = 0.5f;
+        private float groundY;
+        private float groundCheckDistance = 1.08f;
+        private bool jumpRequested;
+        private bool couldActLastFrame;
 
         public bool IsRunning { get; private set; }
         public bool IsCrouching { get; private set; }
         public bool IsMoving => moveInput != Vector2.zero;
+        /// <summary>Rapidez horizontal real (0 si camina contra una pared aunque se pulsen teclas).</summary>
+        public float CurrentSpeed => body != null ? new Vector3(body.linearVelocity.x, 0f, body.linearVelocity.z).magnitude : 0f;
         public Vector3 Facing { get; private set; } = Vector3.forward;
+        public bool IsGrounded { get; private set; } = true;
 
         public void Configure(Transform facing, Transform crouchTarget)
         {
@@ -35,6 +46,13 @@ namespace GTP
         private void Awake()
         {
             body = GetComponent<Rigidbody>();
+            // Se libera el eje Y para poder brincar; la gravedad la aplica este script (ver FixedUpdate)
+            // y nunca baja del nivel del suelo inicial, así no se cae del mapa.
+            body.useGravity = false;
+            body.constraints = RigidbodyConstraints.FreezeRotation;
+            groundY = transform.position.y;
+            if (TryGetComponent(out CapsuleCollider capsule))
+                groundCheckDistance = capsule.height * 0.5f + 0.08f;
         }
 
         private void Start()
@@ -52,7 +70,11 @@ namespace GTP
             IsRunning = false;
 
             Keyboard keyboard = Keyboard.current;
-            if (keyboard == null || (GameManager.Instance != null && !GameManager.Instance.CanPlayerAct))
+            bool canAct = keyboard != null && (GameManager.Instance == null || GameManager.Instance.CanPlayerAct);
+            // Espacio también avanza diálogos: no brincar en el mismo cuadro en que se cerró uno.
+            bool canJump = canAct && couldActLastFrame;
+            couldActLastFrame = canAct;
+            if (!canAct)
                 return;
 
             float horizontal = (keyboard.dKey.isPressed || keyboard.rightArrowKey.isPressed ? 1f : 0f)
@@ -60,8 +82,16 @@ namespace GTP
             float vertical = (keyboard.wKey.isPressed || keyboard.upArrowKey.isPressed ? 1f : 0f)
                            - (keyboard.sKey.isPressed || keyboard.downArrowKey.isPressed ? 1f : 0f);
 
-            // Cuatro direcciones: horizontal tiene prioridad si hay dos ejes pulsados.
-            moveInput = horizontal != 0f ? new Vector2(horizontal, 0f) : new Vector2(0f, vertical);
+            // Ocho direcciones; se normaliza para que en diagonal no vaya más rápido.
+            moveInput = new Vector2(horizontal, vertical);
+            if (moveInput.sqrMagnitude > 1f)
+                moveInput.Normalize();
+
+            if (canJump && keyboard.spaceKey.wasPressedThisFrame && IsGrounded)
+            {
+                jumpRequested = true;
+                if (IsCrouching) SetCrouching(false);
+            }
 
             if (keyboard.cKey.wasPressedThisFrame)
                 SetCrouching(!IsCrouching);
@@ -81,8 +111,34 @@ namespace GTP
         private void FixedUpdate()
         {
             float speed = moveSpeed * (IsRunning ? runMultiplier : 1f) * (IsCrouching ? crouchMultiplier : 1f);
+            Vector3 position = body.position;
+            // Solo cuenta como "en el suelo" si no va subiendo (si no, el brinco se cancelaría al despegar).
+            IsGrounded = body.linearVelocity.y <= 0.01f &&
+                         (position.y <= groundY + 0.02f ||
+                          Physics.Raycast(position, Vector3.down, groundCheckDistance, ~0, QueryTriggerInteraction.Ignore));
+
+            float verticalSpeed = body.linearVelocity.y;
+            if (jumpRequested && IsGrounded)
+            {
+                verticalSpeed = Mathf.Sqrt(2f * gravity * jumpHeight);
+                IsGrounded = false;
+            }
+            else if (IsGrounded)
+                verticalSpeed = Mathf.Min(verticalSpeed, 0f);
+            else
+                verticalSpeed -= gravity * Time.fixedDeltaTime;
+            jumpRequested = false;
+
+            // Piso de seguridad: nunca por debajo del suelo inicial.
+            if (position.y + verticalSpeed * Time.fixedDeltaTime < groundY && verticalSpeed < 0f)
+            {
+                body.position = new Vector3(position.x, groundY, position.z);
+                verticalSpeed = 0f;
+            }
+
             // Velocidad en unidades/segundo; el motor físico ya aplica el paso de tiempo.
-            body.linearVelocity = new Vector3(moveInput.x, 0f, moveInput.y) * speed;
+            Vector3 horizontalVelocity = new Vector3(moveInput.x, 0f, moveInput.y) * speed;
+            body.linearVelocity = new Vector3(horizontalVelocity.x, verticalSpeed, horizontalVelocity.z);
         }
 
         public void SetCrouching(bool crouching)
@@ -96,6 +152,7 @@ namespace GTP
         public void Teleport(Vector3 position)
         {
             moveInput = Vector2.zero;
+            jumpRequested = false;
             body.linearVelocity = Vector3.zero;
             body.position = position;
             transform.position = position;
@@ -105,6 +162,7 @@ namespace GTP
         private void OnDisable()
         {
             moveInput = Vector2.zero;
+            jumpRequested = false;
             if (body != null)
                 body.linearVelocity = Vector3.zero;
         }

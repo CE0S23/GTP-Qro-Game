@@ -10,6 +10,12 @@ namespace GTP
     /// </summary>
     public sealed class GameSession
     {
+        /// <summary>
+        /// Batería mínima con la que se reintenta un nivel (Parte 2, error E-01): si el nivel empezó con
+        /// casi 0 %, reintentar con esa misma carga llevaba a otro Game Over seguro y el juego no se podía terminar.
+        /// </summary>
+        public const float MinRetryBattery = 5f;
+
         public event Action<int, int> ScoreChanged;      // (total, delta)
         public event Action<int> LivesChanged;
         public event Action<float> BatteryChanged;
@@ -25,6 +31,20 @@ namespace GTP
         public int GraffitiRead { get; private set; }
         public int PickupsCollected { get; private set; }
         public int PerfectStealthSections { get; private set; }
+        /// <summary>Segundos reales de partida (sin menú ni pausa). Evidencia de la duración mínima de SA 1.1.</summary>
+        public float PlayTimeSeconds { get; private set; }
+
+        /// <summary>Suma tiempo de partida. No se revierte al reintentar: reintentar también es tiempo jugado.</summary>
+        public void AddPlayTime(float seconds)
+        {
+            if (seconds > 0f) PlayTimeSeconds += seconds;
+        }
+
+        public static string FormatTime(float seconds)
+        {
+            int total = (int)Math.Max(0f, seconds);
+            return (total / 60) + ":" + (total % 60).ToString("00");
+        }
 
         private readonly HashSet<string> collected = new HashSet<string>();
         private Snapshot levelStart;
@@ -63,6 +83,14 @@ namespace GTP
                 LivesChanged?.Invoke(Lives);
             }
             return Lives > 0;
+        }
+
+        /// <summary>Intentos completos al empezar un nivel nuevo (regla: 3 intentos por nivel).</summary>
+        public void RefillLives()
+        {
+            if (Lives == MaxLives) return;
+            Lives = MaxLives;
+            LivesChanged?.Invoke(Lives);
         }
 
         // ---------- Batería ----------
@@ -115,7 +143,7 @@ namespace GTP
         public void RestoreLevelStart()
         {
             Score = levelStart.score;
-            Battery = Math.Max(levelStart.battery, 1f);
+            Battery = Math.Max(levelStart.battery, MinRetryBattery);
             Detections = levelStart.detections;
             GraffitiRead = levelStart.graffiti;
             PickupsCollected = levelStart.pickups;

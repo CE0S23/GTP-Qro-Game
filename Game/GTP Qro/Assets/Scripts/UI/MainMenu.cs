@@ -39,10 +39,11 @@ namespace GTP
                 "Shift: correr (te ven desde más lejos)\n" +
                 "C: agacharse (te ven desde más cerca)\n" +
                 "E: interactuar · leer grafitis · esconderse en contenedores\n" +
-                "Espacio: acción en minijuegos\n" +
-                "Esc: pausa\n\n" +
+                // Error E-20: el panel no explicaba cómo avanzar diálogos ni cómo elegir en la decisión.
+                "Espacio: acción en minijuegos · E / Espacio / clic: avanzar diálogos\n" +
+                "1 / 2 o clic: elegir en la decisión · Esc: pausa\n\n" +
                 "Tienes 3 intentos por nivel y un celular con poca batería.\n" +
-                "Si un policía te ve 2 segundos o te alcanzan, pierdes un intento.",
+                "Si un policía te ve, pasas pegado a él o te alcanzan, pierdes un intento.",
                 30, TextAnchor.MiddleCenter, Color.white, Vector2.zero, Vector2.one, new Vector2(30f, 110f), new Vector2(-30f, -30f));
             UIFactory.Button(controls.transform, "Cerrar", "Cerrar", new Vector2(0f, -260f), new Vector2(300f, 80f),
                 () => controlsPanel.SetActive(false));
