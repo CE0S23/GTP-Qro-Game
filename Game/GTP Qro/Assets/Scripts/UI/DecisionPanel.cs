@@ -22,6 +22,11 @@ namespace GTP
                 new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(-800f, 140f), new Vector2(800f, 260f));
             Button a = UIFactory.Button(bg.transform, "OpcionA", "", new Vector2(-380f, -40f), new Vector2(680f, 120f), () => panel.Choose(0));
             Button b = UIFactory.Button(bg.transform, "OpcionB", "", new Vector2(380f, -40f), new Vector2(680f, 120f), () => panel.Choose(1));
+            // Entrada: la pregunta baja y las dos opciones llegan desde los lados.
+            UIMotion.Add(bg.gameObject, 0.3f, 1f, Vector2.zero, 0f, 0f);
+            UIMotion.Add(panel.questionText.gameObject, 0.4f, 0.9f, new Vector2(0f, 40f), 0.05f, 0f);
+            UIMotion.Add(a.gameObject, 0.4f, 0.9f, new Vector2(-260f, 0f), 0.2f);
+            UIMotion.Add(b.gameObject, 0.4f, 0.9f, new Vector2(260f, 0f), 0.28f);
             panel.optionAText = a.GetComponentInChildren<Text>();
             panel.optionBText = b.GetComponentInChildren<Text>();
             UIFactory.Label(bg.transform, "Ayuda", "Haz clic en una opción o presiona 1 / 2. La decisión no se puede cambiar.", 24,

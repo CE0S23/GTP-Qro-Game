@@ -68,7 +68,8 @@ Las dos rutas terminan en **el Spot**, un mirador, al amanecer. Lo que veas ahí
 | **Shift** (mantener) | Correr — más rápido, pero te ven desde más lejos |
 | **C** | Agacharse / levantarse — más lento, pero te ven desde más cerca |
 | **E** | Interactuar: leer grafitis, hablar, revisar el celular, esconderte o salir de un contenedor, forzar una cerradura |
-| **E**, **Espacio**, **Enter** o **clic** | Avanzar los diálogos |
+| **E**, **Espacio**, **Enter** o **clic** | Avanzar los diálogos (si el texto se está escribiendo, el primer toque lo completa) |
+| **TAB** (mantener) | Saltar la conversación completa |
 | **1** / **2** o **clic** | Elegir una opción en la decisión |
 | **Espacio** | Acción en los minijuegos |
 | **Esc** | Pausa (en un minijuego: abandonarlo) |

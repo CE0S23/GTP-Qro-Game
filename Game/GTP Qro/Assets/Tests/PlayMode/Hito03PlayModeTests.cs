@@ -169,8 +169,12 @@ namespace GTP.Tests
             Assert.AreEqual(SceneNames.Cuarto, SceneManager.GetActiveScene().name, "Bloqueada: no debe salir");
 
             exit.Unlock();
-            // El siguiente nivel abre con diálogo (timeScale = 0): esperar en tiempo real.
-            yield return new WaitForSecondsRealtime(0.5f);
+            // Salida con transición (sello + iris + tarjeta); el siguiente nivel abre con diálogo (timeScale = 0):
+            // se espera en tiempo real a que termine.
+            yield return null;
+            Assert.IsTrue(GameManager.Instance.IsLoading, "Al desbloquear con el jugador dentro debe empezar la salida");
+            float limit = Time.realtimeSinceStartup + 10f;
+            while (GameManager.Instance.IsLoading && Time.realtimeSinceStartup < limit) yield return null;
             Assert.AreEqual(SceneNames.Barrio, SceneManager.GetActiveScene().name,
                 "Al desbloquear con el jugador dentro debe pasar al siguiente nivel");
         }

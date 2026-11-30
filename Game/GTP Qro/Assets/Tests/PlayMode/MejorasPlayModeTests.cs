@@ -43,6 +43,10 @@ namespace GTP.Tests
             cop.GetComponent<PatrolRoute>().enabled = false;
             var body = cop.GetComponent<Rigidbody>();
             body.position = new Vector3(72f, 1f, z);
+            // El Rigidbody interpola: sin esto, hasta el siguiente paso de física el transform regresaba a la pose
+            // de patrulla y, a veces, el policía "veía" al jugador (pruebas intermitentes, ~3 de cada 25).
+            body.rotation = Quaternion.LookRotation(Vector3.forward);
+            body.interpolation = RigidbodyInterpolation.None;
             cop.transform.SetPositionAndRotation(new Vector3(72f, 1f, z), Quaternion.LookRotation(Vector3.forward));
             Physics.SyncTransforms();
             return cop.GetComponent<PoliceVisionCone>();

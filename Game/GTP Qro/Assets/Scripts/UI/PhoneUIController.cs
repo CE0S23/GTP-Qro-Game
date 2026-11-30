@@ -15,7 +15,10 @@ namespace GTP
         private RectTransform arrow;
         private GameSession session;
         private Transform objectiveTarget;
-        private float thoughtUntil, toastUntil;
+        private float thoughtUntil, toastUntil, thoughtStart, toastStart, objectiveFlashStart = -10f;
+        private Vector2 thoughtBase, toastBase;
+        private Color thoughtColor, toastColor, objectiveColor;
+        private const float FadeIn = 0.25f, FadeOut = 0.35f;
 
         public string CurrentObjective => objectiveText != null ? objectiveText.text : "";
 
@@ -78,6 +81,11 @@ namespace GTP
                 TextAnchor.LowerRight, new Color(1f, 1f, 1f, 0.55f), new Vector2(1f, 0f), new Vector2(1f, 0f),
                 new Vector2(-1000f, 10f), new Vector2(-20f, 40f));
 
+            hud.thoughtBase = hud.thoughtText.rectTransform.anchoredPosition;
+            hud.toastBase = hud.toastText.rectTransform.anchoredPosition;
+            hud.thoughtColor = hud.thoughtText.color;
+            hud.toastColor = hud.toastText.color;
+            hud.objectiveColor = hud.objectiveText.color;
             hud.SetFill(hud.alertFill, 0f);
             hud.root.SetActive(false);
             return hud;
@@ -106,7 +114,11 @@ namespace GTP
         {
             objectiveText.text = string.IsNullOrEmpty(text) ? "" : "Objetivo: " + text;
             objectiveTarget = target;
-            if (!string.IsNullOrEmpty(text)) ShowToast("Nuevo objetivo");
+            if (!string.IsNullOrEmpty(text))
+            {
+                ShowToast("Nuevo objetivo");
+                objectiveFlashStart = Time.unscaledTime;
+            }
         }
 
         public void SetPrompt(string text)
@@ -116,6 +128,7 @@ namespace GTP
 
         public void ShowThought(string text, float seconds)
         {
+            if (thoughtText.text != text || Time.unscaledTime > thoughtUntil) thoughtStart = Time.unscaledTime;
             thoughtText.text = text;
             thoughtUntil = Time.unscaledTime + seconds;
         }
@@ -129,6 +142,7 @@ namespace GTP
 
         public void ShowToast(string text)
         {
+            if (Time.unscaledTime >= toastUntil || string.IsNullOrEmpty(toastText.text)) toastStart = Time.unscaledTime;
             toastText.text = Time.unscaledTime < toastUntil && !string.IsNullOrEmpty(toastText.text)
                 ? toastText.text + "\n" + text
                 : text;
@@ -151,6 +165,16 @@ namespace GTP
             batteryFill.color = battery <= 4f ? new Color(1f, 0.25f, 0.2f) : (battery <= 8f ? new Color(1f, 0.8f, 0.2f) : new Color(0.3f, 0.9f, 0.4f));
         }
 
+        /// <summary>Mensaje que entra desde un lado con desvanecido y se desvanece antes de quitarse.</summary>
+        private static void AnimateMessage(Text label, Color color, Vector2 basePos, Vector2 enterOffset, float start, float until, float now)
+        {
+            if (label.text.Length == 0) return;
+            float inK = Ease.OutBack(Mathf.Clamp01((now - start) / FadeIn), 1.4f);
+            float outK = Mathf.Clamp01((until - now) / FadeOut);
+            label.rectTransform.anchoredPosition = basePos + enterOffset * (1f - inK);
+            label.color = new Color(color.r, color.g, color.b, color.a * Mathf.Clamp01(inK) * outK);
+        }
+
         private void SetFill(Image image, float value)
         {
             // Sin sprite, Image.fillAmount no recorta: se escala el ancho mediante anclas dentro del fondo.
@@ -161,12 +185,25 @@ namespace GTP
         {
             if (!root.activeSelf) return;
 
-            if (thoughtText.text.Length > 0 && Time.unscaledTime > thoughtUntil) thoughtText.text = "";
-            if (toastText.text.Length > 0 && Time.unscaledTime > toastUntil) toastText.text = "";
+            float now = Time.unscaledTime;
+            if (thoughtText.text.Length > 0 && now > thoughtUntil) thoughtText.text = "";
+            if (toastText.text.Length > 0 && now > toastUntil) toastText.text = "";
+            AnimateMessage(thoughtText, thoughtColor, thoughtBase, new Vector2(0f, -24f), thoughtStart, thoughtUntil, now);
+            AnimateMessage(toastText, toastColor, toastBase, new Vector2(80f, 0f), toastStart, toastUntil, now);
+
+            // El objetivo nuevo destella en blanco y vuelve a su color.
+            float flash = 1f - Mathf.Clamp01((now - objectiveFlashStart) / 0.8f);
+            objectiveText.color = Color.Lerp(objectiveColor, Color.white, flash * (0.5f + 0.5f * Mathf.Sin(now * 30f)));
 
             float suspicion = ThreatDetector.MaxSuspicion01;
             alertText.gameObject.SetActive(suspicion > 0.01f);
             SetFill(alertFill, suspicion);
+            if (suspicion > 0.01f)
+            {
+                // Late más rápido y más grande cuanto más cerca estás de que te atrapen.
+                float beat = 0.5f + 0.5f * Mathf.Sin(now * Mathf.Lerp(6f, 18f, suspicion));
+                alertText.rectTransform.localScale = Vector3.one * (1f + beat * Mathf.Lerp(0.03f, 0.12f, suspicion));
+            }
 
             PlayerStealth player = PlayerStealth.Current;
             bool hasTarget = objectiveTarget != null && player != null;

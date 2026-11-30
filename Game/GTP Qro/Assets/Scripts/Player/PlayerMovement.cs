@@ -28,6 +28,7 @@ namespace GTP
         private float groundCheckDistance = 1.08f;
         private bool jumpRequested;
         private bool couldActLastFrame;
+        private float autoWalkUntil;
 
         public bool IsRunning { get; private set; }
         public bool IsCrouching { get; private set; }
@@ -36,6 +37,8 @@ namespace GTP
         public float CurrentSpeed => body != null ? new Vector3(body.linearVelocity.x, 0f, body.linearVelocity.z).magnitude : 0f;
         public Vector3 Facing { get; private set; } = Vector3.forward;
         public bool IsGrounded { get; private set; } = true;
+        /// <summary>El personaje camina solo (animación de salida del nivel).</summary>
+        public bool IsAutoWalking => Time.unscaledTime < autoWalkUntil;
 
         public void Configure(Transform facing, Transform crouchTarget)
         {
@@ -64,10 +67,26 @@ namespace GTP
             crouchMultiplier = gm.Config.crouchMultiplier;
         }
 
+        /// <summary>Al cruzar una salida, el personaje sigue caminando hacia donde mira mientras se cierra el iris.</summary>
+        public void AutoWalk(float seconds)
+        {
+            autoWalkUntil = Time.unscaledTime + seconds;
+            if (IsCrouching) SetCrouching(false);
+        }
+
         private void Update()
         {
             moveInput = Vector2.zero;
             IsRunning = false;
+
+            if (IsAutoWalking)
+            {
+                moveInput = new Vector2(Facing.x, Facing.z).normalized;
+                if (facingPivot != null)
+                    facingPivot.rotation = Quaternion.LookRotation(Facing, Vector3.up);
+                couldActLastFrame = false;
+                return;
+            }
 
             Keyboard keyboard = Keyboard.current;
             bool canAct = keyboard != null && (GameManager.Instance == null || GameManager.Instance.CanPlayerAct);
@@ -151,6 +170,7 @@ namespace GTP
         /// <summary>Coloca al jugador en un punto (reaparición en checkpoint).</summary>
         public void Teleport(Vector3 position)
         {
+            autoWalkUntil = 0f;
             moveInput = Vector2.zero;
             jumpRequested = false;
             body.linearVelocity = Vector3.zero;

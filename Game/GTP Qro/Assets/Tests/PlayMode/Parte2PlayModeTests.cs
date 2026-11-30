@@ -45,7 +45,10 @@ namespace GTP.Tests
             Assert.AreEqual(session.MaxLives - 1, session.Lives);
 
             GameManager.Instance.CompleteLevel(SceneNames.Barrio);
-            yield return new WaitForSecondsRealtime(0.5f);
+            // La salida tiene transición (sello + iris + tarjeta del capítulo): se espera a que termine.
+            float limit = Time.realtimeSinceStartup + 10f;
+            while (GameManager.Instance.IsLoading && Time.realtimeSinceStartup < limit) yield return null;
+            Assert.IsFalse(GameManager.Instance.IsLoading, "La transición debe terminar");
             Assert.AreEqual(SceneNames.Barrio, SceneManager.GetActiveScene().name);
             Assert.AreEqual(session.MaxLives, session.Lives, "Cada nivel empieza con 3 intentos");
         }

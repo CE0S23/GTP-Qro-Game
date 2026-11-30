@@ -25,6 +25,9 @@ namespace GTP
                 new Vector2(-900f, 30f), new Vector2(900f, 80f));
             panel.menuButton = UIFactory.Button(bg.transform, "Menu", "Volver al menú", new Vector2(0f, -250f), new Vector2(480f, 100f),
                 () => GameManager.Instance.GoToMenu());
+            UIMotion.Add(bg.gameObject, 0.6f, 1f, Vector2.zero, 0f, 0f);
+            UIMotion.Add(panel.body.gameObject, 0.7f, 0.94f, new Vector2(0f, -40f), 0.25f, 0f);
+            UIMotion.Add(panel.menuButton.gameObject, 0.4f, 0.8f, new Vector2(0f, -30f), 0.8f);
             panel.root.SetActive(false);
             return panel;
         }

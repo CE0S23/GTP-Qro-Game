@@ -19,6 +19,7 @@ namespace GTP
         public PausePanel Pause { get; private set; }
         public GameOverPanel GameOver { get; private set; }
         public SummaryPanel Summary { get; private set; }
+        public SceneTransition Transition { get; private set; }
 
         public static GameUI Create(Transform parent, GameSession session)
         {
@@ -38,6 +39,7 @@ namespace GTP
             ui.Pause = PausePanel.Build(UIFactory.CreateCanvas(root.transform, "Pausa", 50).transform);
             ui.GameOver = GameOverPanel.Build(UIFactory.CreateCanvas(root.transform, "GameOver", 60).transform);
             ui.Summary = SummaryPanel.Build(UIFactory.CreateCanvas(root.transform, "Resumen", 70).transform);
+            ui.Transition = SceneTransition.Build(UIFactory.CreateCanvas(root.transform, "Transicion", 200).transform);
             ui.BindSession(session);
             return ui;
         }

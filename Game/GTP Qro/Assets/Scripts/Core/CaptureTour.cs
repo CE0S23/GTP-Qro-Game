@@ -53,7 +53,10 @@ namespace GTP
 
             // Cuarto: diálogo de inicio (plano cercano de Cinemachine) y exploración con el HUD del celular
             gm.StartNewGame();
-            yield return Wait(1.6f);
+            yield return Wait(0.95f);
+            yield return Shot("01b_transicion_tarjeta");
+            yield return WaitForTransition();
+            yield return Wait(0.6f);
             yield return Shot("02_cuarto_dialogo");
             SkipDialogue();
             gm.DebugInvulnerable = true;
@@ -71,8 +74,18 @@ namespace GTP
             yield return Wait(1.4f);
             yield return Shot("05_barrio_sigilo");
 
+            // Salida del nivel: sello "NIVEL COMPLETADO", iris sobre el personaje y tarjeta del capítulo
+            gm.CompleteLevel(SceneNames.Encrucijada);
+            yield return Wait(0.45f);
+            yield return Shot("05c_salida_sello");
+            yield return Wait(0.55f);
+            yield return Shot("05d_salida_iris");
+            yield return Wait(0.6f);
+            yield return Shot("05e_tarjeta_encrucijada");
+            yield return WaitForTransition();
+            SkipDialogue();
+
             // Encrucijada: decisión
-            yield return LoadLevel(SceneNames.Encrucijada);
             Teleport(new Vector3(0f, 1f, 2.6f));
             yield return Wait(0.8f);
             FindAnyObjectByType<BranchingManager>()?.OpenDecision();
@@ -86,6 +99,13 @@ namespace GTP
             Teleport(new Vector3(18.5f, 1f, 3.6f));
             yield return Wait(1.2f);
             yield return Shot("07_rutabien_novia");
+
+            // Carrera: Shift + D sostenidos (pose de carrera con brazos y torso inclinado)
+            Teleport(new Vector3(22f, 1f, 0f));
+            yield return Wait(0.3f);
+            yield return Hold(0.8f, Key.LeftShift, Key.D);
+            yield return Shot("07b_rutabien_corriendo");
+            yield return Hold(0.1f);
             foreach (CompanionFollower follower in FindObjectsByType<CompanionFollower>(FindObjectsSortMode.None))
                 follower.StartFollowing();
             Teleport(new Vector3(46f, 1f, -1f));
@@ -109,7 +129,7 @@ namespace GTP
             NarrativeSequence reveal = FindByName<NarrativeSequence>("Narrativa_Revelacion");
             if (reveal != null) reveal.Play();
             yield return Wait(0.3f);
-            yield return Press(Key.E);
+            yield return NextLine();
             yield return Wait(1.2f);
             yield return Shot("11_rutamal_revelacion");
             SkipDialogue();
@@ -117,7 +137,7 @@ namespace GTP
             // Game Over (pantalla real; motivo de la batería agotada)
             gm.DebugInvulnerable = false;
             gm.TriggerGameOver("Tu celular se apagó. Sin mapa ni forma de pedir ayuda, la noche te gana.");
-            yield return Wait(0.8f);
+            yield return Wait(1.3f); // la pantalla entra animada (título estampado y botones escalonados)
             yield return Shot("12_game_over");
 
             // Final del Bien
@@ -136,7 +156,7 @@ namespace GTP
         {
             GameManager gm = GameManager.Instance;
             gm.StartNewGame();
-            yield return Wait(0.5f);
+            yield return WaitForTransition();
             gm.Session.TryChooseRoute(route);
             yield return LoadLevel(SceneNames.Spot);
             Teleport(new Vector3(0f, 1f, 2f));
@@ -147,7 +167,7 @@ namespace GTP
             if (route == Route.Bien)
             {
                 yield return Shot("13_final_bien_dialogo");
-                for (int i = 0; i < 4; i++) yield return Press(Key.E);
+                for (int i = 0; i < 4; i++) yield return NextLine();
                 yield return Wait(1.6f);
                 yield return Shot("14_final_bien_amanecer");
                 yield return Wait(1.5f);
@@ -155,7 +175,7 @@ namespace GTP
             }
             else
             {
-                for (int i = 0; i < 2; i++) yield return Press(Key.E);
+                for (int i = 0; i < 2; i++) yield return NextLine();
                 yield return Wait(0.6f);
                 for (int i = 0; i < 4; i++) yield return Press(Key.Space);
                 yield return Shot("16_final_mal_encendedor");
@@ -164,7 +184,7 @@ namespace GTP
                 yield return Shot("17_final_mal_efecto");
                 yield return Wait(5f);
                 yield return Shot("18_final_mal_amanecer");
-                for (int i = 0; i < 3; i++) yield return Press(Key.E);
+                for (int i = 0; i < 3; i++) yield return NextLine();
                 yield return Wait(0.8f);
                 yield return Shot("19_final_mal_resumen");
             }
@@ -176,7 +196,7 @@ namespace GTP
         {
             GameManager.Instance.LoadLevel(scene);
             yield return null;
-            yield return null;
+            yield return WaitForTransition();
             SkipDialogue();
             GameManager.Instance.DebugInvulnerable = true;
             yield return null;
@@ -205,6 +225,33 @@ namespace GTP
             foreach (T candidate in FindObjectsByType<T>(FindObjectsSortMode.None))
                 if (candidate.name == objectName) return candidate;
             return null;
+        }
+
+        /// <summary>Espera a que termine la transición de escena (iris + tarjeta), con límite por seguridad.</summary>
+        private static IEnumerator WaitForTransition()
+        {
+            float limit = Time.realtimeSinceStartup + 15f;
+            while (GameManager.Instance.IsLoading && Time.realtimeSinceStartup < limit) yield return null;
+        }
+
+        /// <summary>Pasa a la siguiente línea del diálogo (si se está escribiendo, primero la completa).</summary>
+        private static IEnumerator NextLine()
+        {
+            if (GameUI.Instance.Dialogue.IsTyping) yield return Press(Key.E);
+            yield return Press(Key.E);
+        }
+
+        /// <summary>Mantiene presionadas unas teclas durante un tiempo (sin teclas: las suelta todas).</summary>
+        private static IEnumerator Hold(float seconds, params Key[] keys)
+        {
+            Keyboard keyboard = Keyboard.current;
+            if (keyboard == null) yield break;
+            for (float t = 0f; t < seconds; t += Time.unscaledDeltaTime)
+            {
+                InputSystem.QueueStateEvent(keyboard, new KeyboardState(keys));
+                yield return null;
+            }
+            if (keys.Length == 0) InputSystem.QueueStateEvent(keyboard, new KeyboardState());
         }
 
         private static IEnumerator Wait(float seconds)

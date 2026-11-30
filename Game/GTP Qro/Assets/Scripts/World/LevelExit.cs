@@ -33,13 +33,32 @@ namespace GTP
         /// <summary>Evento: habilita la salida.</summary>
         public void Unlock()
         {
+            bool wasLocked = locked;
             locked = false;
+            unlockedAt = Time.unscaledTime;
             RefreshIndicator();
+            if (wasLocked && IsPlaying()) GameUI.Instance?.Hud.ShowToast("¡Salida abierta!");
         }
+
+        private static readonly Color LockedColor = new Color(0.7f, 0.15f, 0.15f);
+        private static readonly Color OpenColor = new Color(0.15f, 0.9f, 0.35f);
+        private float unlockedAt = -10f;
 
         private void RefreshIndicator()
         {
-            RendererColor.Set(indicator, locked ? new Color(0.7f, 0.15f, 0.15f) : new Color(0.15f, 0.9f, 0.35f));
+            RendererColor.Set(indicator, locked ? LockedColor : OpenColor);
+        }
+
+        /// <summary>Abierta, la marca del piso "respira" para llamar la atención; al abrirse destella en blanco.</summary>
+        private void AnimateIndicator()
+        {
+            if (indicator == null || locked || used) return;
+            float now = Time.unscaledTime;
+            float pulse = 0.5f + 0.5f * Mathf.Sin(now * 3.2f);
+            float flash = 1f - Mathf.Clamp01((now - unlockedAt) / 1.2f);
+            Color c = Color.Lerp(OpenColor * Mathf.Lerp(0.75f, 1.35f, pulse), Color.white, flash);
+            c.a = 1f;
+            RendererColor.Set(indicator, c);
         }
 
         private bool playerInside;
@@ -70,6 +89,7 @@ namespace GTP
         // (Se usa Update y no OnTriggerStay porque el Rigidbody quieto puede "dormirse" y dejar de reportarlo.)
         private void Update()
         {
+            AnimateIndicator();
             if (playerInside && !used && !locked) TryComplete();
         }
 

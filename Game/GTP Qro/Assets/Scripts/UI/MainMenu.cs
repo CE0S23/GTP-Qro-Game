@@ -13,16 +13,23 @@ namespace GTP
             Canvas canvas = UIFactory.CreateCanvas(transform, "MenuCanvas", 5);
             Transform r = canvas.transform;
             UIFactory.Panel(r, "Fondo", new Color(0.04f, 0.05f, 0.12f, 0.6f), Vector2.zero, Vector2.one);
-            UIFactory.Label(r, "Titulo", "GTP QroCITY stories", 96, TextAnchor.MiddleCenter, new Color(1f, 0.8f, 0.3f),
+            Text title = UIFactory.Label(r, "Titulo", "GTP QroCITY stories", 96, TextAnchor.MiddleCenter, new Color(1f, 0.8f, 0.3f),
                 new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(-900f, 240f), new Vector2(900f, 380f));
-            UIFactory.Label(r, "Subtitulo", "Una noche. Una decisión. Dos finales.", 36, TextAnchor.MiddleCenter, Color.white,
+            Text subtitle = UIFactory.Label(r, "Subtitulo", "Una noche. Una decisión. Dos finales.", 36, TextAnchor.MiddleCenter, Color.white,
                 new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(-900f, 170f), new Vector2(900f, 240f));
 
             Button play = UIFactory.Button(r, "Jugar", "Jugar", new Vector2(0f, 40f), new Vector2(480f, 100f),
                 () => GameManager.Instance.StartNewGame());
-            UIFactory.Button(r, "Controles", "Controles", new Vector2(0f, -80f), new Vector2(480f, 100f),
+            Button controlsButton = UIFactory.Button(r, "Controles", "Controles", new Vector2(0f, -80f), new Vector2(480f, 100f),
                 () => controlsPanel.SetActive(!controlsPanel.activeSelf));
-            UIFactory.Button(r, "Salir", "Salir", new Vector2(0f, -200f), new Vector2(480f, 100f), Quit);
+            Button quit = UIFactory.Button(r, "Salir", "Salir", new Vector2(0f, -200f), new Vector2(480f, 100f), Quit);
+
+            // Entrada del menú: título que cae con rebote, subtítulo y botones escalonados.
+            UIMotion.Add(title.gameObject, 0.7f, 1.25f, new Vector2(0f, 60f), 0.1f, 1.4f);
+            UIMotion.Add(subtitle.gameObject, 0.5f, 1f, new Vector2(0f, -20f), 0.45f, 0f);
+            UIMotion.Add(play.gameObject, 0.4f, 0.8f, new Vector2(0f, -40f), 0.6f);
+            UIMotion.Add(controlsButton.gameObject, 0.4f, 0.8f, new Vector2(0f, -40f), 0.7f);
+            UIMotion.Add(quit.gameObject, 0.4f, 0.8f, new Vector2(0f, -40f), 0.8f);
 
             int best = PlayerPrefs.GetInt(HighScore.Key, 0);
             UIFactory.Label(r, "Record", "Récord: " + best, 30, TextAnchor.MiddleCenter, new Color(0.6f, 1f, 0.6f),
@@ -33,6 +40,7 @@ namespace GTP
             Image controls = UIFactory.Panel(r, "PanelControles", new Color(0.02f, 0.02f, 0.05f, 0.96f),
                 new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(-620f, -330f), new Vector2(620f, 330f));
             controlsPanel = controls.gameObject;
+            UIMotion.Add(controlsPanel, 0.25f, 0.9f, Vector2.zero, 0f);
             UIFactory.Label(controls.transform, "Texto",
                 "CONTROLES\n\n" +
                 "WASD / Flechas: moverse\n" +
@@ -41,6 +49,7 @@ namespace GTP
                 "E: interactuar · leer grafitis · esconderse en contenedores\n" +
                 // Error E-20: el panel no explicaba cómo avanzar diálogos ni cómo elegir en la decisión.
                 "Espacio: acción en minijuegos · E / Espacio / clic: avanzar diálogos\n" +
+                "Mantener TAB: saltar la conversación\n" +
                 "1 / 2 o clic: elegir en la decisión · Esc: pausa\n\n" +
                 "Tienes 3 intentos por nivel y un celular con poca batería.\n" +
                 "Si un policía te ve, pasas pegado a él o te alcanzan, pierdes un intento.",

@@ -23,10 +23,13 @@ namespace GTP
         public GameSession Session { get; private set; }
         public GameState State { get; private set; } = GameState.Menu;
         public int LastStateChangeFrame { get; private set; } = -1;
-        public bool IsInvulnerable => DebugInvulnerable || Time.time < invulnerableUntil;
+        // Durante una transición de escena nadie puede atraparte (la pantalla está cubierta o abriéndose).
+        public bool IsInvulnerable => DebugInvulnerable || Time.time < invulnerableUntil || SceneTransition.IsBusy;
+        /// <summary>Hay un cambio de escena en curso (iris cerrándose, cargando o abriéndose).</summary>
+        public bool IsLoading => SceneTransition.IsBusy;
         /// <summary>Solo para la sonda de rendimiento (PerfProbe) y pruebas: el jugador no pierde intentos.</summary>
         public bool DebugInvulnerable { get; set; }
-        public bool CanPlayerAct => State == GameState.Exploracion && Time.frameCount != LastStateChangeFrame;
+        public bool CanPlayerAct => State == GameState.Exploracion && Time.frameCount != LastStateChangeFrame && !SceneTransition.BlocksInput;
 
         private float invulnerableUntil;
         private GameState stateBeforePause;
@@ -78,7 +81,7 @@ namespace GTP
         private void Update()
         {
             Keyboard keyboard = Keyboard.current;
-            if (keyboard != null && keyboard.escapeKey.wasPressedThisFrame && Time.frameCount != LastStateChangeFrame)
+            if (keyboard != null && keyboard.escapeKey.wasPressedThisFrame && Time.frameCount != LastStateChangeFrame && !SceneTransition.IsBusy)
             {
                 if (State == GameState.Exploracion) Pause();
                 else if (State == GameState.Pausa) Resume();
@@ -182,15 +185,23 @@ namespace GTP
 
         public void CompleteLevel(string nextScene)
         {
+            if (SceneTransition.IsBusy) return; // ya se está saliendo del nivel
             Session.AddScore(Config.levelCompletePoints);
-            LoadLevel(nextScene);
+            LoadLevel(nextScene, celebrate: true);
         }
 
         private bool pendingMarkLevelStart = true;
 
-        public void LoadLevel(string sceneName, bool markLevelStart = true)
+        /// <param name="celebrate">true al completar un nivel: sello "NIVEL COMPLETADO" y el personaje sale caminando.</param>
+        public void LoadLevel(string sceneName, bool markLevelStart = true, bool celebrate = false)
         {
             pendingMarkLevelStart = markLevelStart;
+            if (SceneTransition.Instance != null)
+            {
+                // Iris + tarjeta de capítulo; los paneles se ocultan cuando la pantalla ya está negra.
+                SceneTransition.Instance.Go(sceneName, celebrate);
+                return;
+            }
             GameUI.Instance.HideAllOverlays();
             GameUI.Instance.Hud.SetObjective("", null);
             Time.timeScale = 1f;

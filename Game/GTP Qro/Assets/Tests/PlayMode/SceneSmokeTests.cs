@@ -61,7 +61,8 @@ namespace GTP.Tests
 
             gm.RetryLevel();
             yield return null;
-            yield return new WaitForSecondsRealtime(0.5f);
+            float limit = Time.realtimeSinceStartup + 10f; // transición de reintento (iris + tarjeta)
+            while (gm.IsLoading && Time.realtimeSinceStartup < limit) yield return null;
             Assert.AreEqual(gm.Session.MaxLives, gm.Session.Lives);
             Assert.AreEqual(SceneNames.Barrio, SceneManager.GetActiveScene().name);
         }
