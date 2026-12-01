@@ -3,11 +3,20 @@ title: "Reporte de Pruebas — GTP QroCITY stories (SA 1.4)"
 fecha: 2026-11-26
 responsable: Orlando Rubio Cabrera
 version_probada: "Beta Hito 04 · Unity 6000.4.0f1 · Windows 64 bits"
-estado: "En curso — 23 errores registrados; faltan 3 críticos de la prueba manual"
+estado: "Cerrado — versión final en Entrega/Reporte de Pruebas - GTP QroCITY stories.pdf (24 errores: Alta 8, Media 6, Baja 10)"
 tags: [GTP, pruebas, reporte, SA-1.4]
 ---
 
 # Reporte de Pruebas (SA 1.4)
+
+> [!success] Versión final (1 de diciembre de 2026)
+> Esta nota es el borrador de trabajo. **El reporte que se entrega es `Entrega/Reporte de Pruebas - GTP QroCITY stories.pdf`** (y su `.docx` editable). En esa versión:
+> - las severidades son tres: Alta, Media y Baja; E-01 y E-02 pasan de "Crítica" a Alta;
+> - se agregó **E-24**: la versión web en Unity Play se veía oscura y ya está corregida;
+> - hay 24 errores (Alta 8, Media 6, Baja 10), 57/57 pruebas automáticas y 11 casos manuales;
+> - incluye un anexo con 9 capturas.
+>
+> El cumplimiento está detallado en [[Reporte de Cumplimiento - Lista de Cotejo]].
 
 Volver a [[Bienvenido|Memoria del Juego]] · Plan: [[Plan de desarrollo - Evaluacion II]] · Pendientes: [[Parte 2 - Orlando (pendientes)]] · Cambios: [[Hito 04 - Pruebas y publicacion]]
 

@@ -1,0 +1,85 @@
+[0:00] Inicio · partida automática (resultó Ruta del Mal)
+[0:22] Escena: Escena_Cuarto · tiempo de partida 0:22
+[0:30] Interacción: [E] Tomar audífonos (Audifonos)
+[0:33] ATORADO en Escena_Cuarto en (-3.1, 1.2) yendo a (-1.0, 3.9)
+[0:36] ATORADO en Escena_Cuarto en (-3.1, 1.2) yendo a (-1.0, 3.9)
+[0:39] ATORADO en Escena_Cuarto en (-3.1, 1.2) yendo a (-1.0, 3.9)
+[0:42] ATORADO en Escena_Cuarto en (-3.1, 1.2) yendo a (-1.0, 3.9)
+[0:52] Interacción: [E] Ver foto (Grafiti_Foto)
+[1:12] Interacción: [E] Revisar celular (Celular)
+[1:29] Escena: Escena_Barrio · tiempo de partida 1:29
+[1:39] Interacción: [E] Leer grafiti (Grafiti_NoEsSalida)
+[1:43] Batería recogida Bateria_01 · batería 14.5%
+[1:58] ATRAPADO (1) en Escena_Barrio cerca de x=71: intentos 2
+[2:08] ATORADO en Escena_Barrio en (74.8, 0.0) yendo a (76.0, 0.0)
+[2:12] ATORADO en Escena_Barrio en (74.8, 1.1) yendo a (76.0, 0.0)
+[2:15] ATORADO en Escena_Barrio en (74.8, 1.1) yendo a (76.0, 0.0)
+[2:18] ATORADO en Escena_Barrio en (74.8, 1.1) yendo a (76.0, 0.0)
+[2:21] ATORADO en Escena_Barrio en (74.8, 0.2) yendo a (76.0, 0.0)
+[2:24] PROBLEMA: atorado 6 veces yendo a (76.0, 0.0) en Escena_Barrio
+[2:27] ATORADO en Escena_Barrio en (74.9, 3.1) yendo a (82.0, -1.0)
+[2:32] ATORADO en Escena_Barrio en (76.8, 3.2) yendo a (82.0, -1.0)
+[2:35] ATORADO en Escena_Barrio en (76.8, 3.2) yendo a (82.0, -1.0)
+[2:41] Batería recogida Bateria_02 · batería 16.3%
+[2:48] ATORADO en Escena_Barrio en (89.8, -0.1) yendo a (91.0, 0.0)
+[2:51] ATORADO en Escena_Barrio en (89.8, 0.9) yendo a (91.0, 0.0)
+[2:54] ATORADO en Escena_Barrio en (89.9, 1.1) yendo a (91.0, 0.0)
+[2:57] ATORADO en Escena_Barrio en (89.8, 0.2) yendo a (91.0, 0.0)
+[3:00] ATORADO en Escena_Barrio en (90.0, 1.1) yendo a (91.0, 0.0)
+[3:04] PROBLEMA: atorado 6 veces yendo a (91.0, 0.0) en Escena_Barrio
+[3:06] ATORADO en Escena_Barrio en (89.9, 1.1) yendo a (97.5, 0.0)
+[3:18] Interacción: [E] Leer grafiti (Grafiti_TuVida)
+[3:22] Batería recogida Bateria_03 · batería 18.6%
+[3:37] Interacción: [E] Tocar la puerta (Puerta_Punto)
+[3:45] Escena: Escena_Encrucijada · tiempo de partida 3:45
+[3:55] Interacción: [E] Leer grafiti (Grafiti_Necesitas)
+[4:02] ATORADO en Escena_Encrucijada en (5.2, -1.2) yendo a (11.0, -7.0)
+[4:05] Batería recogida Bateria_04 · batería 21.1%
+[4:09] ATORADO en Escena_Encrucijada en (6.8, -3.0) yendo a (0.0, 4.5)
+[4:38] Decisión: tecla 1 · Seguir buscando
+[4:48] Interacción: [E] Hablar con Orlando (Orlando)
+[4:48] Escena: Escena_RutaMal · tiempo de partida 4:48
+[5:33] Batería recogida Bateria_07 · batería 23.6%
+[5:41] ATRAPADO (2) en Escena_RutaMal cerca de x=52: intentos 2
+[6:15] Minijuego: Lockpick
+[6:17] Interacción: [E] Forzar cerradura (Porton)
+[6:20] ATORADO en Escena_RutaMal en (61.8, -0.7) yendo a (72.0, 1.3)
+[6:23] ATORADO en Escena_RutaMal en (61.8, 1.6) yendo a (72.0, 1.3)
+[6:27] ATORADO en Escena_RutaMal en (61.8, 1.6) yendo a (72.0, 1.3)
+[6:30] ATORADO en Escena_RutaMal en (61.6, 1.8) yendo a (72.0, 1.3)
+[6:33] ATORADO en Escena_RutaMal en (61.8, -0.3) yendo a (72.0, 1.3)
+[6:36] PROBLEMA: atorado 6 veces yendo a (72.0, 1.3) en Escena_RutaMal
+[6:39] ATORADO en Escena_RutaMal en (61.8, -1.6) yendo a (71.4, 1.3)
+[6:42] ATORADO en Escena_RutaMal en (61.8, -1.6) yendo a (71.4, 1.3)
+[6:45] ATORADO en Escena_RutaMal en (61.8, 0.6) yendo a (71.4, 1.3)
+[6:48] ATORADO en Escena_RutaMal en (61.6, 2.0) yendo a (71.4, 1.3)
+[6:52] ATORADO en Escena_RutaMal en (61.8, -0.2) yendo a (71.4, 1.3)
+[6:55] PROBLEMA: atorado 6 veces yendo a (71.4, 1.3) en Escena_RutaMal
+[6:57] ATORADO en Escena_RutaMal en (61.8, 1.6) yendo a (72.0, 1.3)
+[7:00] ATORADO en Escena_RutaMal en (61.6, 1.8) yendo a (72.0, 1.3)
+[7:04] ATORADO en Escena_RutaMal en (61.6, 1.8) yendo a (72.0, 1.3)
+[7:08] ATORADO en Escena_RutaMal en (61.6, 1.9) yendo a (72.0, 1.3)
+[7:11] ATORADO en Escena_RutaMal en (61.8, -0.4) yendo a (72.0, 1.3)
+[7:14] PROBLEMA: atorado 6 veces yendo a (72.0, 1.3) en Escena_RutaMal
+[7:17] ATORADO en Escena_RutaMal en (61.8, 1.6) yendo a (71.8, 3.0)
+[7:20] ATORADO en Escena_RutaMal en (61.8, -0.8) yendo a (71.8, 3.0)
+[7:23] ATORADO en Escena_RutaMal en (61.8, 1.4) yendo a (71.8, 3.0)
+[7:26] ATORADO en Escena_RutaMal en (61.8, -0.9) yendo a (71.8, 3.0)
+[7:29] ATORADO en Escena_RutaMal en (61.8, -1.6) yendo a (71.8, 3.0)
+[7:32] PROBLEMA: atorado 6 veces yendo a (71.8, 3.0) en Escena_RutaMal
+[7:35] ATORADO en Escena_RutaMal en (61.8, -1.6) yendo a (72.0, 1.3)
+[7:38] ATORADO en Escena_RutaMal en (61.8, 0.6) yendo a (72.0, 1.3)
+[7:41] ATORADO en Escena_RutaMal en (61.6, 2.0) yendo a (72.0, 1.3)
+[7:44] ATORADO en Escena_RutaMal en (61.8, 1.6) yendo a (72.0, 1.3)
+[7:49] ATORADO en Escena_RutaMal en (61.8, 1.6) yendo a (72.0, 1.3)
+[7:52] PROBLEMA: atorado 6 veces yendo a (72.0, 1.3) en Escena_RutaMal
+[7:55] ATORADO en Escena_RutaMal en (61.8, -0.5) yendo a (71.2, 1.3)
+[7:58] ATORADO en Escena_RutaMal en (61.8, -1.6) yendo a (71.2, 1.3)
+[8:01] ATORADO en Escena_RutaMal en (61.8, 0.6) yendo a (71.2, 1.3)
+[8:04] ATORADO en Escena_RutaMal en (61.8, -1.5) yendo a (71.2, 1.3)
+[8:07] ATORADO en Escena_RutaMal en (61.8, 0.7) yendo a (71.2, 1.3)
+[8:11] PROBLEMA: atorado 6 veces yendo a (71.2, 1.3) en Escena_RutaMal
+[8:13] ATORADO en Escena_RutaMal en (61.6, 2.0) yendo a (72.0, 1.3)
+[8:16] ATORADO en Escena_RutaMal en (61.8, -0.1) yendo a (72.0, 1.3)
+[8:19] ATORADO en Escena_RutaMal en (61.8, 1.6) yendo a (72.0, 1.3)
+[8:11] Se detuvo la prueba: la ganzúa falló y el bot (versión de esa corrida) no reintentaba; el portón quedó cerrado. No es error del juego.

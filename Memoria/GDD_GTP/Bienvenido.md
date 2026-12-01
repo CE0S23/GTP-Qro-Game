@@ -21,6 +21,7 @@ tags: [GTP, memoria, unity, prototipo, clean-code]
 > - Plan y rúbrica: [[Plan de desarrollo - Evaluacion II]]
 > - Qué se construyó: [[Hito 02 - Beta jugable]] y [[Hito 03 - Game feel, IA y optimizacion]]
 > - Reporte del Profiler: [[Analisis de Optimizacion (AU 4.1)]]
+> - **Entrega (2026-12-01): [[Reporte de Cumplimiento - Lista de Cotejo]]** — cada punto de la lista con su evidencia, duración medida (6:08) y publicación en Unity Play
 > - Parte 2 (2026-11-26): [[Hito 04 - Pruebas y publicacion]] · [[Reporte de Pruebas (SA 1.4)]] · [[Manual de Usuario (SA 1.2)]] · [[Diseno de Empaque (SA 1.3)]] · [[Publicacion itch.io (SA 1.5)]]
 > - **Hito 05 (2026-11-29):** [[Hito 05 - Diseno, policias y sonido]] — calles y edificios reales, celular, audífonos, power banks y grafitis pintados en la pared; policías que te detectan si pasas pegado y más rápido de cerca; efectos de sonido (sin música). **Estado y lista de lo que falta: sección *Qué falta* de esa nota.**
 > - **Hito 07 (2026-12-01):** [[Hito 07 - Musica de fondo]] — cinco beats de Orlando de fondo (1:30 cada uno, con desvanecido), empiezan al tomar los audífonos y revisar el celular.

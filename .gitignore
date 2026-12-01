@@ -38,3 +38,6 @@ crashlytics-build.properties
 # --- Sistema ---
 Thumbs.db
 .DS_Store
+
+# --- Paquete de evidencias (136 MB, se publica como Release en GitHub) ---
+/Entrega/Evidencias_GTP_QroCITY_stories.zip

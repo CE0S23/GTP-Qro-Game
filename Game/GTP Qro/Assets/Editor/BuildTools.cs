@@ -39,6 +39,52 @@ namespace GTP.EditorTools
             }
         }
 
+        /// <summary>
+        /// Compilación WebGL para Unity Play (play.unity.com): Builds/WebGL/ y Builds/GTP_QroCITY_stories_WebGL.zip.
+        /// Gzip con descompresión de respaldo: funciona aunque el servidor no mande el encabezado Content-Encoding.
+        /// </summary>
+        [MenuItem("GTP/Compilar WebGL (Unity Play)")]
+        public static void BuildWebGLMenu() => BuildWebGL();
+
+        public static void BuildWebGLBatch()
+        {
+            try { EditorApplication.Exit(BuildWebGL() ? 0 : 1); }
+            catch (Exception e) { Debug.LogException(e); EditorApplication.Exit(1); }
+        }
+
+        private static bool BuildWebGL()
+        {
+            string root = Path.Combine(Directory.GetParent(Application.dataPath).FullName, "Builds");
+            string folder = Path.Combine(root, "WebGL");
+            if (Directory.Exists(folder)) Directory.Delete(folder, true);
+            Directory.CreateDirectory(folder);
+
+            PlayerSettings.productName = "GTP QroCITY stories";
+            PlayerSettings.companyName = "UTEQ - Equipo GTP";
+            PlayerSettings.WebGL.compressionFormat = WebGLCompressionFormat.Gzip;
+            PlayerSettings.WebGL.decompressionFallback = true;
+
+            var options = new BuildPlayerOptions
+            {
+                scenes = EditorBuildSettings.scenes.Where(s => s.enabled).Select(s => s.path).ToArray(),
+                locationPathName = folder,
+                target = BuildTarget.WebGL,
+                options = BuildOptions.None
+            };
+            BuildReport report = BuildPipeline.BuildPlayer(options);
+            BuildSummary summary = report.summary;
+            bool ok = summary.result == BuildResult.Succeeded;
+            if (ok)
+            {
+                string zip = Path.Combine(root, "GTP_QroCITY_stories_WebGL.zip");
+                if (File.Exists(zip)) File.Delete(zip);
+                System.IO.Compression.ZipFile.CreateFromDirectory(folder, zip);
+            }
+            Debug.Log("[GTP] Compilación WebGL: " + summary.result + " · " + (summary.totalSize / (1024f * 1024f)).ToString("0.0") +
+                      " MB · " + summary.totalErrors + " errores · " + folder);
+            return ok;
+        }
+
         private static bool Build(bool development)
         {
             string folder = Path.Combine(Directory.GetParent(Application.dataPath).FullName, "Builds",

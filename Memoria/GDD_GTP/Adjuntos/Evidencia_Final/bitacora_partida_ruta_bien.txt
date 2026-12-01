@@ -1,0 +1,43 @@
+[0:00] Inicio · partida automática (resultó Ruta del Bien)
+[0:22] Escena: Escena_Cuarto · tiempo de partida 0:22
+[0:30] Interacción: [E] Tomar audífonos (Audifonos)
+[0:33] ATORADO en Escena_Cuarto en (-3.1, 1.2) yendo a (-1.0, 3.9)
+[0:42] Interacción: [E] Ver foto (Grafiti_Foto)
+[1:02] Interacción: [E] Revisar celular (Celular)
+[1:20] Escena: Escena_Barrio · tiempo de partida 1:20
+[1:30] Interacción: [E] Leer grafiti (Grafiti_NoEsSalida)
+[1:33] Batería recogida Bateria_01 · batería 14.6%
+[1:56] ATORADO en Escena_Barrio en (74.8, 0.0) yendo a (76.0, 0.0)
+[2:02] ATORADO en Escena_Barrio en (74.8, 1.1) yendo a (76.0, 0.0)
+[2:08] ATORADO en Escena_Barrio en (74.8, 1.1) yendo a (76.0, 0.0)
+[2:11] ATORADO en Escena_Barrio en (74.8, 1.1) yendo a (76.0, 0.0)
+[2:14] ATORADO en Escena_Barrio en (74.8, 0.3) yendo a (76.0, 0.0)
+[2:17] PROBLEMA: atorado 6 veces yendo a (76.0, 0.0) en Escena_Barrio
+[2:23] Batería recogida Bateria_02 · batería 16.7%
+[2:31] ATORADO en Escena_Barrio en (89.8, -0.2) yendo a (91.0, 0.0)
+[2:34] ATORADO en Escena_Barrio en (89.8, 0.9) yendo a (91.0, 0.0)
+[2:38] ATORADO en Escena_Barrio en (89.8, 0.1) yendo a (91.0, 0.0)
+[2:41] ATORADO en Escena_Barrio en (89.8, -1.0) yendo a (91.0, 0.0)
+[2:44] ATORADO en Escena_Barrio en (89.8, -1.0) yendo a (91.0, 0.0)
+[2:47] PROBLEMA: atorado 6 veces yendo a (91.0, 0.0) en Escena_Barrio
+[2:59] Interacción: [E] Leer grafiti (Grafiti_TuVida)
+[3:03] Batería recogida Bateria_03 · batería 19.0%
+[3:18] Interacción: [E] Tocar la puerta (Puerta_Punto)
+[3:26] Escena: Escena_Encrucijada · tiempo de partida 3:26
+[3:37] Interacción: [E] Leer grafiti (Grafiti_Necesitas)
+[3:44] ATORADO en Escena_Encrucijada en (5.3, -1.1) yendo a (11.0, -7.0)
+[3:47] ATORADO en Escena_Encrucijada en (8.4, -1.1) yendo a (11.0, -7.0)
+[3:50] Batería recogida Bateria_04 · batería 21.4%
+[3:54] ATORADO en Escena_Encrucijada en (6.9, -3.0) yendo a (0.0, 4.5)
+[4:22] Decisión: tecla 2 · Ir con mi novia y mi amigo
+[4:33] Interacción: [E] Hablar con Orlando (Orlando)
+[4:33] Escena: Escena_RutaBien · tiempo de partida 4:33
+[4:41] Interacción: [E] Leer grafiti (Grafiti_NoEsSalida)
+[4:56] Interacción: [E] Hablar con tu novia (Novia)
+[5:00] Batería recogida Bateria_05 · batería 24.1%
+[5:10] Interacción: [E] Leer grafiti (Grafiti_PideAyuda)
+[5:24] Interacción: [E] Hablar con tu amigo (Amigo)
+[5:28] Batería recogida Bateria_06 · batería 26.9%
+[5:34] Interacción: [E] Leer grafiti (Grafiti_LosTuyos)
+[5:44] Escena: Escena_Spot · tiempo de partida 5:44
+[6:08] FIN · el juego registró: Partida terminada · Ruta del Bien · tiempo 6:08 · puntaje 2440 (log del ejecutable)

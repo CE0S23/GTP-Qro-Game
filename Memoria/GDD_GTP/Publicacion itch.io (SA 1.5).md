@@ -2,7 +2,7 @@
 title: "Publicación en itch.io — GTP QroCITY stories (SA 1.5)"
 fecha: 2026-11-26
 responsable: Orlando Rubio Cabrera
-estado: "Listo para subir — falta crear la página con la cuenta del equipo"
+estado: "Publicado en Unity Play el 2026-12-01: https://play.unity.com/en/games/3402deed-7160-4038-bf82-fa40e5e27f5e/gtp-qrocity-stories"
 tags: [GTP, publicacion, itchio, SA-1.5]
 ---
 
@@ -11,6 +11,25 @@ tags: [GTP, publicacion, itchio, SA-1.5]
 Volver a [[Bienvenido|Memoria del Juego]] · Empaque: [[Diseno de Empaque (SA 1.3)]] · Manual: [[Manual de Usuario (SA 1.2)]]
 
 Todo lo que se sube ya está preparado. Lo único que no se puede hacer desde el repositorio es iniciar sesión en itch.io: ese paso es del equipo.
+
+## 0. Unity Play (store indicada por el profesor) — 2026-12-01
+
+El profesor indicó publicar en la nube de Unity: **Unity Play** (<https://play.unity.com>), que hospeda juegos **WebGL** y los deja jugar en el navegador con un enlace público. Por eso se agregó una compilación WebGL. itch.io (secciones siguientes) queda como alternativa o como segundo lugar de descarga para la versión de Windows.
+
+| Archivo | Dónde | Cómo se genera |
+| --- | --- | --- |
+| `GTP_QroCITY_stories_WebGL.zip` | `Game/GTP Qro/Builds/` (no está en git) | **GTP > Compilar WebGL (Unity Play)** o `-executeMethod GTP.EditorTools.BuildTools.BuildWebGLBatch`. Comprime con Gzip y activa la *descompresión de respaldo*, para que funcione aunque el servidor no mande el encabezado `Content-Encoding`. |
+| Portada | `Entrega/Empaque/Portada_itchio_630x500.png` | Sirve también como miniatura en Unity Play |
+
+**Pasos (requieren iniciar sesión, los hace el equipo):**
+
+1. Entrar a <https://play.unity.com> e iniciar sesión con la **Unity ID** del equipo (la misma de Unity Hub).
+2. Menú de la cuenta → **Upload / Publish a game** → elegir **WebGL** y subir `GTP_QroCITY_stories_WebGL.zip` (el `.zip` debe tener `index.html` en la raíz; así lo genera el menú).
+3. **Título:** `GTP QroCITY stories` · **Descripción:** el texto de la sección 3 · **Miniatura:** la portada · **Etiquetas:** Adventure, Stealth, Narrative.
+4. Publicar, abrir el enlace en otra computadora (Chrome o Edge), hacer clic dentro del juego y jugar 2 minutos: menú, cuarto, salida al Barrio, sonido.
+5. Copiar el enlace público en la tabla de la sección 2, en el manual (portada → *Página oficial*, sección 3 y FAQ) y en el portafolio.
+
+> Alternativa desde el editor: el paquete **WebGL Publisher** (`com.unity.connect.share`) agrega **Window > Publish > WebGL Project**, que sube la última compilación WebGL a Unity Play con la cuenta iniciada en el editor.
 
 ## 1. Archivos
 
@@ -36,9 +55,9 @@ Todo lo que se sube ya está preparado. Lo único que no se puede hacer desde el
 
 | Dato | Valor |
 | --- | --- |
-| Enlace público | _(pendiente)_ |
-| Fecha de publicación | _(pendiente)_ |
-| Versión subida | Beta 1.0 · commit del Hito 04 |
+| Enlace público | Unity Play: <https://play.unity.com/en/games/3402deed-7160-4038-bf82-fa40e5e27f5e/gtp-qrocity-stories> |
+| Fecha de publicación | 2026-12-01 (Unity Play) |
+| Versión subida | Beta 1.0 · Hito 07 + WebGL con calidad PC |
 
 ## 3. Texto de la página
 
