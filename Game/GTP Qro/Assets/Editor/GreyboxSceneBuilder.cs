@@ -182,16 +182,21 @@ namespace GTP.EditorTools
             On(phoneTalk.OnFirstFinished, salir.Activate);
             OnBool(phoneTalk.OnFirstFinished, phone.SetActive, false); // lo guarda en la bolsa
 
+            // Música de fondo: empieza cuando ya trae los audífonos y revisó el celular (GameMusic).
+            var musicCue = new GameObject("Musica_Disparador").AddComponent<MusicCue>();
+            On(phoneTalk.OnFirstFinished, musicCue.PhoneChecked);
+
             GameObject headphones = AudifonosProp(new Vector3(-4.6f, 0.8f, 2.6f));
             var headTalk = headphones.AddComponent<NarrativeInteractable>();
             headTalk.Configure("Tomar audífonos", new[]
             {
                 L("Pensamiento", "Sin música no salgo."),
-                L("", "Te pones los audífonos. El beat suave del atardecer te acompaña.")
+                L("", "Te pones los audífonos. Con el celular le das play a tus beats.")
             }, new[] { L("Pensamiento", "Ya los traigo puestos.") }, true);
             headTalk.SetSound(SoundKeys.Headphones);
             if (playerHeadphones != null) OnBool(headTalk.OnFirstFinished, playerHeadphones.SetActive, true);
             OnBool(headTalk.OnFirstFinished, headphones.SetActive, false);
+            On(headTalk.OnFirstFinished, musicCue.HeadphonesOn);
 
             Graffiti("Grafiti_Foto", -1f, 4.4f, "Foto: tú, tu novia y tus amigos en el Spot",
                 "Hace mucho que no salimos juntos...", "Foto", 2.2f, 0.12f, 1.3f, 1.55f, false, "Ver foto", "Foto", 512f / 420f);

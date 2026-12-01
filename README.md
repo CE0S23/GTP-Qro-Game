@@ -48,7 +48,9 @@ Las escenas se generan con **GTP > Construir escenas greybox** (`Assets/Editor/G
 
 Texturas (calles, fachadas, letreros, grafitis, celular) y sonidos provisionales se generan con Python (`pip install pillow`), desde `Game/GTP Qro`: `python Tools/generar_texturas.py` y `python Tools/generar_sonidos.py`.
 
-Sonidos: el juego usa efectos (no música). Los provisionales están en `Assets/Resources/SFX_Provisionales`; los del equipo van en `Assets/Resources/Sonidos` con el mismo nombre y los reemplazan (lista de nombres en `Assets/Resources/Sonidos/LEEME_sonidos.md`).
+Música: cinco beats en `Assets/Resources/Musica` (se tocan en orden de nombre; volumen en `GameConfig.asset` → `musicVolume`). Empiezan en el cuarto al tomar los audífonos y revisar el celular.
+
+Sonidos: los provisionales están en `Assets/Resources/SFX_Provisionales`; los del equipo van en `Assets/Resources/Sonidos` con el mismo nombre y los reemplazan (lista de nombres en `Assets/Resources/Sonidos/LEEME_sonidos.md`).
 
 ## Rúbrica
 

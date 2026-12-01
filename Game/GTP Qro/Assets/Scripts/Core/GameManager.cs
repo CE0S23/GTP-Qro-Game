@@ -57,7 +57,8 @@ namespace GTP
             NewSession();
             GameUI.Create(transform, Session);
             gameObject.AddComponent<FeedbackFX>();
-            gameObject.AddComponent<GameAudio>(); // efectos de sonido (sin música)
+            gameObject.AddComponent<GameAudio>(); // efectos de sonido
+            gameObject.AddComponent<GameMusic>(); // beats de fondo (empiezan con audífonos + celular)
             SceneManager.sceneLoaded += OnSceneLoaded;
         }
 

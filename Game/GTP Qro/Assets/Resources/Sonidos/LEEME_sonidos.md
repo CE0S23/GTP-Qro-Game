@@ -1,6 +1,6 @@
 # Sonidos del equipo
 
-Pon aquí los efectos de sonido reales (sin música). Formatos: `.wav`, `.ogg` o `.mp3`.
+Pon aquí los efectos de sonido reales (la música va en `Resources/Musica`). Formatos: `.wav`, `.ogg` o `.mp3`.
 
 - El **nombre del archivo** es la clave del sonido. Si hay varias versiones, numéralas: `paso_concreto_1.wav`, `paso_concreto_2.wav`… y el juego elige una al azar sin repetir la anterior.
 - Un sonido de esta carpeta **reemplaza** al provisional de la misma clave (`Resources/SFX_Provisionales`, generado con `python Tools/generar_sonidos.py`). No hace falta borrar el provisional.

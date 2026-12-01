@@ -43,7 +43,7 @@ namespace GTP
     }
 
     /// <summary>
-    /// Efectos de sonido del juego (no hay música). Carga los clips de dos carpetas de Resources:
+    /// Efectos de sonido del juego (la música va aparte, en GameMusic). Carga los clips de dos carpetas de Resources:
     /// <c>Resources/Sonidos</c> (los del equipo: tienen prioridad) y <c>Resources/SFX_Provisionales</c>
     /// (generados por Tools/generar_sonidos.py para que el juego suene mientras tanto). Para reemplazar un sonido
     /// basta con poner en Resources/Sonidos un archivo (.wav, .ogg o .mp3) con el nombre de la clave.

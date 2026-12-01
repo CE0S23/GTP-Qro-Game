@@ -67,7 +67,7 @@ Se combinaron cuatro métodos. La columna **Detectado por** de cada error dice c
 | E-19 | Pausa, Game Over y el resumen final no responden al teclado la primera vez que se abren | Baja | Media | Siempre (sin usar antes el mouse) | Corregido |
 | E-20 | El panel de Controles no explica cómo avanzar diálogos ni cómo elegir en la decisión | Baja | Baja | Siempre | Corregido |
 | E-21 | El cursor del mouse queda visible encima del juego mientras se explora | Baja | Baja | Siempre | Corregido |
-| E-22 | El juego no tiene música ni efectos de sonido | Baja | Baja | Siempre | Abierto (fuera del alcance del beta) |
+| E-22 | El juego no tiene música ni efectos de sonido | Baja | Baja | Siempre | Corregido (efectos: Hito 05; música: Hito 07) |
 | E-23 | La sonda de rendimiento se detiene si la ventana pierde el foco | Baja | Baja | Siempre | Corregido (Hito 03) |
 
 ## 3. Fichas de error
@@ -271,7 +271,7 @@ Cada ficha tiene los 7 campos que pide la rúbrica (1.4.1 a 1.4.7).
 - **Información adicional:** limitación conocida del beta ([[Hito 02 - Beta jugable#Limitaciones conocidas]]).
 - **Comportamiento esperado:** música de fondo y efectos (pasos, sirenas, detección, minijuegos).
 - **Frecuencia:** Siempre. **Severidad:** Baja. **Prioridad:** Baja.
-- **Estado:** **Abierto.** Fuera del alcance del beta (no lo pide la lista de cotejo); queda para una versión posterior.
+- **Estado:** **Corregido.** Efectos de sonido en [[Hito 05 - Diseno, policias y sonido]]; música de fondo en [[Hito 07 - Musica de fondo]] (2026-12-01).
 
 ### E-23 · La sonda de rendimiento se pausa sin foco
 

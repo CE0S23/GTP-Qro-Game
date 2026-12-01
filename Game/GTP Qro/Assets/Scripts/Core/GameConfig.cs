@@ -49,6 +49,8 @@ namespace GTP
 
         [Header("Sonido")]
         [Range(0f, 1f)] public float sfxVolume = 0.9f;
+        [Tooltip("Volumen de la música de fondo (Resources/Musica). Bajo para que no tape los efectos ni los diálogos.")]
+        [Range(0f, 1f)] public float musicVolume = 0.25f;
 
         [Header("Puntaje")]
         public int graffitiPoints = 100;
